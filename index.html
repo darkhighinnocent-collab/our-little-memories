@@ -1,18 +1,290 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our Little Memories ♡</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #fff9fb 0%, #fff0f5 50%, #ffeef5 100%);
+      color: #765466;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      width: min(100% - 24px, 480px);
+      margin: 0 auto;
+      padding: 24px 0;
+      position: relative;
+    }
+
+    .sticker {
+      position: absolute;
+      font-size: 28px;
+      pointer-events: none;
+      z-index: 10;
+      animation: float 4s ease-in-out infinite alternate;
+    }
+    .sticker-bear { top: 60px; left: -10px; animation-delay: 0.5s; font-size: 36px; }
+    .sticker-heart-1 { top: 180px; right: 5px; animation-delay: 1.2s; font-size: 24px; }
+    .sticker-star { top: 400px; left: 10px; animation-delay: 2s; font-size: 28px; }
+    .sticker-bear-2 { top: 650px; right: 0px; animation-delay: 0.8s; font-size: 34px; }
+    .sticker-heart-2 { top: 850px; left: 5px; animation-delay: 1.7s; font-size: 24px; }
+
+    @keyframes float {
+      from { transform: translateY(0px) rotate(-5deg); }
+      to { transform: translateY(-10px) rotate(5deg); }
+    }
+
+    .hero-header { text-align: center; margin-bottom: 24px; }
+    .eyebrow {
+      font-size: 11px; letter-spacing: 4px; color: #c58ca3;
+      font-weight: 600; text-transform: uppercase; margin-bottom: 8px;
+    }
+    h1 { color: #bd7897; margin: 0; font-size: 28px; line-height: 1.3; }
+    .subtitle { font-size: 13px; color: #9c7185; margin-top: 6px; }
+
+    /* Counter Box */
+    .counter-box {
+      background: #ffffff;
+      border: 1px solid #fce8f0;
+      border-radius: 20px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(189, 120, 151, 0.1);
+      text-align: center;
+    }
+    .counter-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #c58ca3;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    #counter {
+      font-size: 17px;
+      font-weight: 600;
+      color: #bd7897;
+    }
+
+    /* Celebrate Button */
+    .celebrate-wrap {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .celebrate-btn {
+      background: linear-gradient(135deg, #e598b5 0%, #bd7897 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(189, 120, 151, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .celebrate-btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 4px 12px rgba(189, 120, 151, 0.25);
+    }
+
+    .polaroid-card {
+      background: #ffffff; border-radius: 20px; padding: 16px 16px 28px 16px;
+      box-shadow: 0 10px 30px rgba(189, 120, 151, 0.12);
+      border: 1px solid #fce8f0; text-align: center; margin-bottom: 30px;
+    }
+    .photo-frame { border-radius: 14px; overflow: hidden; margin-bottom: 16px; line-height: 0; background: #fdf6f8; }
+    .photo-frame img { width: 100%; height: 380px; object-fit: cover; display: block; }
+    .story-date { font-size: 12px; color: #c999af; letter-spacing: 1px; font-style: italic; }
+    .story-title { font-size: 18px; color: #bd7897; margin: 6px 0 0 0; font-weight: 600; }
+
+    .section-title-wrap { text-align: center; margin: 40px 0 20px; }
+    .section-label { font-size: 11px; letter-spacing: 3px; color: #bd7897; text-transform: uppercase; margin-bottom: 4px; }
+    h2 { font-size: 24px; color: #bd7897; margin: 0; font-weight: 700; }
+
+    .video-container {
+      width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 8px 24px rgba(189, 120, 151, 0.15); border: 4px solid #ffffff;
+      background: #000; margin-bottom: 14px;
+    }
+    .video-container iframe { width: 100%; height: 100%; border: none; }
+    .video-box { text-align: center; margin-bottom: 40px; }
+    .video-box p { margin: 4px 0 0 0; font-size: 13px; color: #a37c8e; }
+
+    .memory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 30px; }
+    .memory-item {
+      background: #ffffff; padding: 10px; border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(189, 120, 151, 0.08);
+      border: 1px solid #fcf0f5; text-align: center;
+    }
+    .memory-item img { width: 100%; height: 190px; object-fit: cover; border-radius: 12px; margin-bottom: 8px; }
+    .memory-item span { font-size: 13px; color: #8c6479; display: block; padding-bottom: 4px; }
+
+    .letter-card {
+      background: #ffffff; border-radius: 24px; padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(189, 120, 151, 0.12); border: 1px solid #fce8f0;
+    }
+    .letter-header { text-align: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px dashed #fbdbe9; }
+    .letter-header h3 { color: #bd7897; margin: 0 0 4px 0; font-size: 20px; }
+    .letter-body { white-space: pre-wrap; line-height: 1.8; font-size: 14px; color: #6e4c5e; text-align: left; }
+
+    /* Touch Heart */
+    .touch-heart {
+      position: fixed; font-size: 24px; pointer-events: none;
+      animation: touchFloat 1.2s ease-out forwards; z-index: 9999;
+    }
+    @keyframes touchFloat {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -100px) scale(1.3); }
+    }
+
+    /* Firework Heart Particle */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 22px;
+      transform: translate(-50%, -50%);
+      animation: burstOut 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes burstOut {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5);
+      }
+      70% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.2) rotate(var(--rot));
+      }
+    }
+
+    footer { text-align: center; color: #c9a5b5; font-size: 11px; margin-top: 50px; padding-bottom: 20px; }
+
+    @media (max-width: 400px) {
+      .memory-item img { height: 150px; }
+      .photo-frame img { height: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sticker sticker-bear">🧸</div>
+    <div class="sticker sticker-heart-1">🤍</div>
+    <div class="sticker sticker-star">🌸</div>
+    <div class="sticker sticker-bear-2">🐻</div>
+    <div class="sticker sticker-heart-2">🎀</div>
+
+    <header class="hero-header">
+      <div class="eyebrow">OUR SPECIAL DAY</div>
+      <h1>Happy 3 Months<br>Anniversary ♡</h1>
+      <p class="subtitle">บันทึกความทรงจำดี ๆ ระหว่างเราสองคน ♡</p>
+    </header>
+
+    <div class="counter-box">
+      <div class="counter-label">เวลาของเราที่เดินด้วยกัน ♡</div>
+      <div id="counter">กำลังคำนวณวัน...</div>
+    </div>
+
+    <div class="celebrate-wrap">
+      <button class="celebrate-btn" id="celebrateBtn">กดฉลองครบรอบ 3 เดือน 🎉♡</button>
+    </div>
+
+    <main>
+      <section class="polaroid-card">
+        <div class="photo-frame">
+          <img src="photo-1.jpg" alt="รูปคู่ของเรา" />
+        </div>
+        <div class="story-date">our little story</div>
+        <h2 class="story-title">ทุกช่วงเวลามีเธออยู่ด้วยเสมอ ♡</h2>
+      </section>
+
+      <section class="video-box">
+        <div class="section-title-wrap">
+          <div class="section-label">A Song For Us ♡</div>
+          <h2>เพลงที่แทนความรู้สึกของเรา</h2>
+        </div>
+
+        <div class="video-container">
+          <iframe
+            src="https://www.youtube.com/embed/MFtfIpt7DfY"
+            title="Our Song"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p>กดฟังเพลงตรงนี้ได้เลยนะ ♡</p>
+      </section>
+
+      <section>
+        <div class="section-title-wrap">
+          <div class="section-label">ความทรงจำเล็ก ๆ ที่มีความหมาย</div>
+          <h2>Our Memories</h2>
+        </div>
+
+        <div class="memory-grid">
+          <div class="memory-item">
+            <img src="photo-1.jpg" alt="memory 1" />
+            <span>a sweet moment ♡</span>
+          </div>
+          <div class="memory-item">
+            <img src="photo-2.jpg" alt="memory 2" />
+            <span>just being us ♡</span>
+          </div>
+          <div class="memory-item">
+            <img src="photo-2.jpg" alt="memory 3" />
+            <span>hand in hand</span>
+          </div>
+          <div class="memory-item">
+            <img src="photo-3.jpg" alt="memory 4" />
+            <span>my favorite memory</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="letter-card">
+        <div class="letter-header">
+          <h3>A Letter For You ♡</h3>
+          <span>ข้อความเล็ก ๆ จากใจ</span>
+        </div>
+        <div class="letter-body">
+ถึงยูคนพิเศษของเรา ♡
+
+สุขสันต์วันครบรอบ 3 เดือนนะคับที่รัก ตลอดเวลาที่ผ่านมาตั้งแต่รู้จักกันเรามีความสุขมากๆแบบที่ไม่เคยมาก่อน เรารู้จักกันมากึ่งปีได้แล้วระหว่างทางก็ไม่พอใจกันบ้าง ทะเลาะกันบ้างและก็ไม่เข้าใจกันบ้างแต่ก็ขอบคุณนะที่ยังอยู่ข้างๆกัน ไม่ทิ่งกันไปไหนถึงแม้จะมีช่วงเวลาที่เราห่างกันบ้าง แต่ก็ปฏิเสธไม่ได้ว่าช่วงเวลาเหล่านั้นทำให้เราเข้าใจกันมากขึ้นแบบมากๆ มันทำให้เราอยากจะทำความเข้าใจกันมากขึ้น ขอบคุณมากๆจริงๆคับ ระหว่างทางที่ผ่านมาอาจจะมีทำไม่ดีต่อบ้าง ทำอะไรที่มันไม่เกียรติบ้างขอโทษจริงๆ แล้วก็ขอบคุณที่พร้อมจะฟังแล้วพร้อมจะแก้ไขไปด้วยกัน เราดีใจมากๆที่ได้มารู้จักมึงได้เป็นแฟนเรา คิดว่าเราโชคดีมากๆ ขอบคุณทุกช่วงเวลาดีๆที่มีให้กันคอยซัพพอร์ตกัน คอยดูแลเราในวันที่เราป่วย คอยเป็นห่วงเราตลอดขอบคุณมากๆนะคับสุดท้ายอยากจะบอกว่าเรารักมึงมากๆจริงๆ เราอยากจะอยู่กับมึงไปนานที่สุด เราอยากให้อยู่ในวันที่เราสำเร็จ แล้วเราก็อยากจะมาอยู่ดูมึงในวันที่มึงสำเร็จเหมือนกัน เราอยากจะคอยซัพพอร์ตยู อยู่คอยช่วยยูในทุกๆเรื่อง ถึงแม้ว่าจะช่วยอะไรค่อยไม่ได้ก็ตาม แต่ทุกอย่างที่เราทำเราหวังดีกับยูจริงๆขอบคุณสำหรับทุกอย่างนะคะ เค้ารักเธอนะคับ ♡
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Here's to more memories together ♡
+    </footer>
+  </div>
+
   <script>
     const startDate = new Date('2026-10-01T00:00:00+07:00');
 
     function updateCounter() {
       const now = new Date();
-      const diff = Math.max(0, now - startDate);
+      const diff = now - startDate;
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const totalHours = Math.floor(diff / (1000 * 60 * 60));
       const minutes = Math.floor((diff / (1000 * 60)) % 60);
       const seconds = Math.floor((diff / 1000) % 60);
 
       const counterEl = document.getElementById('counter');
       if (counterEl) {
-        counterEl.textContent = `${days} วัน ${hours} ชั่วโมง ${minutes} นาที ${seconds} วินาที`;
+        counterEl.textContent = `${totalHours} ชั่วโมง ${minutes} นาที ${seconds} วินาที`;
       }
     }
 
@@ -48,7 +320,9 @@
     const celebrateBtn = document.getElementById('celebrateBtn');
     celebrateBtn.addEventListener('click', () => {
       const rect = celebrateBtn.getBoundingClientRect();
+      // ยิงลูกใหญ่ตรงปุ่ม
       spawnFirework(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+      // ยิงตามมุมอื่น ๆ ให้ดูเหมือนพลุฉลอง
       setTimeout(() => {
         spawnFirework(window.innerWidth * 0.25, window.innerHeight * 0.35, 18);
       }, 180);
@@ -70,3 +344,5 @@
       setTimeout(() => heart.remove(), 1200);
     }, { passive: true });
   </script>
+</body>
+</html>
