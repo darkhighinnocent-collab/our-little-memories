@@ -8,129 +8,328 @@
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      background: linear-gradient(145deg, #fff9fc, #ffeaf2);
+      background: linear-gradient(135deg, #fff9fb 0%, #fff0f5 50%, #ffeef5 100%);
       color: #765466;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
-    main { width: min(100% - 28px, 760px); margin: 26px auto 50px; }
-    .hero, .panel {
-      background: #fffdfd;
-      border: 1px solid #f6d9e4;
-      border-radius: 25px;
-      box-shadow: 0 12px 35px #bd78921c;
-      padding: 24px;
-      margin-bottom: 18px;
+    
+    .container {
+      width: min(100% - 24px, 480px);
+      margin: 0 auto;
+      padding: 24px 0;
+      position: relative;
     }
-    .hero { text-align: center; padding: 34px 20px; }
-    .eyebrow { font-size: 12px; letter-spacing: 3px; color: #c58ca3; }
-    h1 { color: #bd7897; margin: 9px 0; font-size: 30px; }
-    .muted { color: #a78091; }
-    .envelope {
-      width: 170px; height: 112px;
-      margin: 22px auto; background: #f4c5d7;
-      border-radius: 9px; display: grid; place-items: center; position: relative;
-      box-shadow: 0 7px 20px #d995b433;
+
+    /* Decorative Floating Stickers */
+    .sticker {
+      position: absolute;
+      font-size: 28px;
+      pointer-events: none;
+      z-index: 10;
+      animation: float 4s ease-in-out infinite alternate;
     }
-    .envelope::before, .envelope::after {
-      content: ""; position: absolute; inset: 0;
+    .sticker-bear { top: 60px; left: -10px; animation-delay: 0.5s; font-size: 36px; }
+    .sticker-heart-1 { top: 180px; right: 5px; animation-delay: 1.2s; font-size: 24px; }
+    .sticker-star { top: 400px; left: 10px; animation-delay: 2s; font-size: 28px; }
+    .sticker-bear-2 { top: 650px; right: 0px; animation-delay: 0.8s; font-size: 34px; }
+    .sticker-heart-2 { top: 850px; left: 5px; animation-delay: 1.7s; font-size: 24px; }
+
+    @keyframes float {
+      from { transform: translateY(0px) rotate(-5deg); }
+      to { transform: translateY(-10px) rotate(5deg); }
     }
-    .envelope::before { background: #f9dce7; clip-path: polygon(0 0, 50% 58%, 100% 0); }
-    .envelope::after { background: #eeb6cb; clip-path: polygon(0 100%, 50% 48%, 100% 100%); }
-    .envelope span { z-index: 1; font-size: 34px; }
-    button, .song {
-      border: 0; border-radius: 999px; background: #d98eaa; color: white;
-      padding: 12px 22px; font-size: 15px; font-weight: 650; text-decoration: none;
-      display: inline-block; cursor: pointer;
+
+    .hero-header {
+      text-align: center;
+      margin-bottom: 30px;
     }
-    .letter {
-      display: none; margin-top: 20px; padding: 20px; border-radius: 18px;
-      background: #fff2f7; border: 1px solid #f3d5e1; line-height: 2;
-      white-space: pre-wrap; text-align: left;
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: #c58ca3;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 8px;
     }
-    .letter.open { display: block; animation: show .45s ease; }
-    h2 { font-size: 21px; color: #bd7897; margin: 0 0 15px; text-align: center; }
-    .photos {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+
+    h1 {
+      color: #bd7897;
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.3;
     }
-    .photos img {
-      width: 100%; height: 260px; object-fit: cover; border-radius: 16px;
-      border: 3px solid white; box-shadow: 0 4px 14px #9d71831a;
+
+    .subtitle {
+      font-size: 13px;
+      color: #9c7185;
+      margin-top: 6px;
     }
-    .photos img:first-child { grid-column: 1 / -1; height: 340px; }
-    .caption { text-align: center; font-size: 13px; color: #b08498; margin-top: 12px; }
-    .songbox { text-align: center; }
-    .heart { color: #d98eaa; footer { text-align: center; color: #bd91a4; font-size: 12px; padding: 10px; }
-    .floating-decor span {
-      position: absolute; animation: floatUp 6s infinite ease-in-out;
-      font-size: 20px; pointer-events: none;
+
+    /* Polaroid Card */
+    .polaroid-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px 16px 28px 16px;
+      box-shadow: 0 10px 30px rgba(189, 120, 151, 0.12);
+      border: 1px solid #fce8f0;
+      text-align: center;
+      margin-bottom: 30px;
     }
-    @keyframes show { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes floatUp {
-      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-      10% { opacity: 1; }
-      90% { opacity: 1; }
-      100% { transform: translateY(-20px) rotate(360deg); opacity: 0; }
+
+    .photo-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      line-height: 0;
+      background: #fdf6f8;
     }
-    @media(max-width: 480px) {
-      .photos img { height: 190px; }
-      .photos img:first-child { height: 280px; }
-      .hero, .panel { padding: 20px; }
+
+    .photo-frame img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-date {
+      font-size: 12px;
+      color: #c999af;
+      letter-spacing: 1px;
+      font-style: italic;
+    }
+
+    .story-title {
+      font-size: 18px;
+      color: #bd7897;
+      margin: 6px 0 0 0;
+      font-weight: 600;
+    }
+
+    /* Section Styles */
+    .section-title-wrap {
+      text-align: center;
+      margin: 40px 0 20px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #bd7897;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-size: 24px;
+      color: #bd7897;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    /* Video Embed */
+    .video-container {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(189, 120, 151, 0.15);
+      border: 4px solid #ffffff;
+      background: #000;
+      margin-bottom: 14px;
+    }
+
+    .video-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-box {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .video-box p {
+      margin: 4px 0 0 0;
+      font-size: 13px;
+      color: #a37c8e;
+    }
+
+    /* Memory Grid */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .memory-item {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(189, 120, 151, 0.08);
+      border: 1px solid #fcf0f5;
+      text-align: center;
+    }
+
+    .memory-item img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .memory-item span {
+      font-size: 13px;
+      color: #8c6479;
+      display: block;
+      padding-bottom: 4px;
+    }
+
+    /* Letter Box */
+    .letter-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(189, 120, 151, 0.12);
+      border: 1px solid #fce8f0;
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px dashed #fbdbe9;
+    }
+
+    .letter-header h3 {
+      color: #bd7897;
+      margin: 0 0 4px 0;
+      font-size: 20px;
+    }
+
+    .letter-body {
+      white-space: pre-wrap;
+      line-height: 1.8;
+      font-size: 14px;
+      color: #6e4c5e;
+      text-align: left;
+    }
+
+    footer {
+      text-align: center;
+      color: #c9a5b5;
+      font-size: 11px;
+      margin-top: 50px;
+      padding-bottom: 20px;
+    }
+
+    @media (max-width: 400px) {
+      .memory-item img { height: 150px; }
+      .photo-frame img { height: 300px; }
     }
   </style>
 </head>
 <body>
 
-  <main>
-    <section class="hero">
-      <div class="eyebrow">A LITTLE WEBSITE FOR US</div>
-      <h1>Our Little Memories ♡</h1>
-      <div class="muted">เก็บช่วงเวลาดี ๆ ของเราเอาไว้ตรงนี้นะ</div>
+  <div class="container">
+    
+    <!-- Floating Decorative Stickers -->
+    <div class="sticker sticker-bear">🧸</div>
+    <div class="sticker sticker-heart-1">🤍</div>
+    <div class="sticker sticker-star">🌸</div>
+    <div class="sticker sticker-bear-2">🐻</div>
+    <div class="sticker sticker-heart-2">🎀</div>
 
-      <div class="envelope"><span>💌</span></div>
-      <button id="toggle" type="button">เปิดจดหมาย 💌</button>
+    <header class="hero-header">
+      <div class="eyebrow">A LITTLE MEMORY OF US</div>
+      <h1>Happy 3 Months<br>& Happy New Year</h1>
+      <p class="subtitle">ของขวัญเล็ก ๆ ที่เก็บเรื่องราวของเราสองคนไว้ในวันพิเศษวันเดียวกัน ♡</p>
+    </header>
 
-      <div class="letter" id="letter">
-<h2>สุขสันต์วันครบรอบ 3 เดือนนะคับที่รัก ♡</h2>
-สุขสันต์ครบรอบ3เดือนนะคับที่รัก ตลอดเวลาที่ผ่านมาตั้งแต่รู้จักกันเรามีความสุขมากๆแบบที่ไม่เคยมาก่อน เรารู้จักกันมากึ่งปีได้แล้วระหว่างทางก็ไม่พอใจกันบ้าง ทะเลาะกันบ้างและก็ไม่เข้าใจกันบ้างแต่ก็ขอบคุณนะที่ยังอยู่ข้างๆกัน ไม่ทิ้งกันไปไหนถึงแม้จะมีช่วงเวลาที่เราห่างกันบ้าง แต่ก็ปฏิเสธไม่ได้ว่าช่วงเวลาเหล่านั้นทำให้เราเข้าใจกันมากขึ้นแบบมากๆ มันทำให้เราอยากจะทำความเข้าใจกันมากขึ้น ขอบคุณมากๆจริงๆคับ ระหว่างทางที่ผ่านมาอาจจะมีทำไม่ดีต่อบ้าง ทำอะไรที่มันไม่เกียรติบ้างขอโทษจริงๆ แล้วก็ขอบคุณที่พร้อมจะฟังแล้วพร้อมจะแก้ไขไปด้วยกัน เราดีใจมากๆที่ได้มารู้จักมึงได้เป็นแฟนเรา คิดว่าเราโชคดีมากๆ ขอบคุณทุกช่วงเวลาดีๆที่มีให้กันคอยซัพพอร์ตกัน คอยดูแลเราในวันที่เราป่วย คอยเป็นห่วงเราตลอดขอบคุณมากๆนะคับสุดท้ายอยากจะบอกว่าเรารักมึงมากๆจริงๆ เราอยากจะอยู่กับมึงไปนานที่สุด เราอยากให้อยู่ในวันที่เราสำเร็จ แล้วเราก็อยากจะมาอยู่ดูมึงในวันที่มึงสำเร็จเหมือนกัน เราอยากจะคอยซัพพอร์ตยู อยู่คอยช่วยยูในทุกๆเรื่อง ถึงแม้ว่าจะช่วยอะไรค่อยไม่ได้ก็ตาม แต่ทุกอย่างที่เราทำเราหวังดีกับยูจริงๆขอบคุณสำหรับทุกอย่างนะคะ เค้ารักเธอนะคับ ♡
-      </div>
-    </section>
+    <!-- Hero Polaroid -->
+    <main>
+      <section class="polaroid-card">
+        <div class="photo-frame">
+          <img src="photo-1.jpg" alt="รูปคู่ของเรา" />
+        </div>
+        <div class="story-date">01.01 · our little story</div>
+        <h2 class="story-title">ปีใหม่ปีนี้ มีเธออยู่ในเรื่องราวด้วย ♡</h2>
+      </section>
 
-    <section class="panel">
-      <h2>Our memories 📷</h2>
-      <div class="photos">
-        <img src="photo-1.jpg" alt="รูปคู่ของเรา 1" />
-        <img src="photo-2.jpg" alt="จับมือกัน" />
-        <img src="photo-3.jpg" alt="รูปคู่ของเรา 2" />
-        <img src="photo-4.jpg" alt="ช่วงเวลาดีๆ ของเรา" />
-      </div>
-      <div class="caption">ทุกภาพมีเรื่องราวเล็ก ๆ ที่เราอยากเก็บไว้ ♡</div>
-    </section>
+      <!-- Video / Song Section -->
+      <section class="video-box">
+        <div class="section-title-wrap">
+          <div class="section-label">A Song For Us ♡</div>
+          <h2>เพลงที่อยากให้เป็นส่วนหนึ่งของความทรงจำเรา</h2>
+        </div>
+        
+        <div class="video-container">
+          <!-- เปลี่ยน ID ต่อท้าย embed/ เป็นรหัสวิดีโอ YouTube ของคุณ -->
+          <iframe 
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+            title="Our Song" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p>กดเล่นเพลงได้ตรงนี้เลยนะ ♡</p>
+      </section>
 
-    <section class="panel songbox">
-      <h2>เพลงของเรา 🎵</h2>
-      <p class="muted">PUN - DAY ONE</p>
-      <a class="song" href="https://www.youtube.com/results?search_query=PUN+DAY+ONE" target="_blank" rel="noopener">ฟังเพลงนี้ ♡</a>
-    </section>
+      <!-- Memories Grid -->
+      <section>
+        <div class="section-title-wrap">
+          <div class="section-label">ความทรงจำเล็ก ๆ ที่มีความหมาย</div>
+          <h2>Our Little Memories</h2>
+        </div>
+
+        <div class="memory-grid">
+          <div class="memory-item">
+            <img src="photo-1.jpg" alt="memory 1" />
+            <span>a sweet moment ♡</span>
+          </div>
+          <div class="memory-item">
+            <img src="photo-2.jpg" alt="memory 2" />
+            <span>just being us ♡</span>
+          </div>
+          <div class="memory-item">
+            <img src="photo-2.jpg" alt="memory 3" />
+            <span>hand in hand</span>
+          </div>
+          <div class="memory-item">
+            <img src="photo-3.jpg" alt="memory 4" />
+            <span>my favorite memory</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Letter Section -->
+      <section class="letter-card">
+        <div class="letter-header">
+          <h3>A Letter For You ♡</h3>
+          <span>ข้อความเล็ก ๆ จากใจ</span>
+        </div>
+        <div class="letter-body">
+ถึงยูคนพิเศษของเรา ♡
+
+สุขสันต์วันครบรอบ 3 เดือนนะคับที่รัก ตลอดเวลาที่ผ่านมาตั้งแต่รู้จักกันเรามีความสุขมากๆแบบที่ไม่เคยมาก่อน เรารู้จักกันมากึ่งปีได้แล้วระหว่างทางก็ไม่พอใจกันบ้าง ทะเลาะกันบ้างและก็ไม่เข้าใจกันบ้างแต่ก็ขอบคุณนะที่ยังอยู่ข้างๆกัน ไม่ทิ้งกันไปไหนถึงแม้จะมีช่วงเวลาที่เราห่างกันบ้าง แต่ก็ปฏิเสธไม่ได้ว่าช่วงเวลาเหล่านั้นทำให้เราเข้าใจกันมากขึ้นแบบมากๆ มันทำให้เราอยากจะทำความเข้าใจกันมากขึ้น ขอบคุณมากๆจริงๆคับ ระหว่างทางที่ผ่านมาอาจจะมีทำไม่ดีต่อบ้าง ทำอะไรที่มันไม่เกียรติบ้างขอโทษจริงๆ แล้วก็ขอบคุณที่พร้อมจะฟังแล้วพร้อมจะแก้ไขไปด้วยกัน เราดีใจมากๆที่ได้มารู้จักมึงได้เป็นแฟนเรา คิดว่าเราโชคดีมากๆ ขอบคุณทุกช่วงเวลาดีๆที่มีให้กันคอยซัพพอร์ตกัน คอยดูแลเราในวันที่เราป่วย คอยเป็นห่วงเราตลอดขอบคุณมากๆนะคับสุดท้ายอยากจะบอกว่าเรารักมึงมากๆจริงๆ เราอยากจะอยู่กับมึงไปนานที่สุด เราอยากให้อยู่ในวันที่เราสำเร็จ แล้วเราก็อยากจะมาอยู่ดูมึงในวันที่มึงสำเร็จเหมือนกัน เราอยากจะคอยซัพพอร์ตยู อยู่คอยช่วยยูในทุกๆเรื่อง ถึงแม้ว่าจะช่วยอะไรค่อยไม่ได้ก็ตาม แต่ทุกอย่างที่เราทำเราหวังดีกับยูจริงๆขอบคุณสำหรับทุกอย่างนะคะ เค้ารักเธอนะคับ ♡
+        </div>
+      </section>
+    </main>
 
     <footer>
-      made with love · our little memories ♡
+      Here's to more memories together ♡<br>
+      Happy New Year · 2027
     </footer>
-  </main>
 
-  <div class="floating-decor">
-    <span style="left: 10%; animation-delay: 0s;">🤍</span>
-    <span style="left: 30%; animation-delay: 2s;">🧸</span>
-    <span style="left: 55%; animation-delay: 1s;">🌸</span>
-    <span style="left: 75%; animation-delay: 3.5s;">🤍</span>
-    <span style="left: 90%; animation-delay: 1.5s;">🐻</span>
   </div>
 
-  <script>
-    document.getElementById('toggle').addEventListener('click', () => {
-      const l = document.getElementById('letter');
-      l.classList.toggle('open');
-      document.getElementById('toggle').textContent = l.classList.contains('open') ? 'ปิดจดหมาย 💌' : 'เปิดจดหมาย 💌';
-    });
-  </script>
 </body>
 </html>
