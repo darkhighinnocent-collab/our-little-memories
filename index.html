@@ -57,7 +57,7 @@
       border: 1px solid #fce8f0;
       border-radius: 20px;
       padding: 16px 20px;
-      margin-bottom: 30px;
+      margin-bottom: 16px;
       box-shadow: 0 8px 24px rgba(189, 120, 151, 0.1);
       text-align: center;
     }
@@ -72,6 +72,29 @@
       font-size: 17px;
       font-weight: 600;
       color: #bd7897;
+    }
+
+    /* Celebrate Button */
+    .celebrate-wrap {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .celebrate-btn {
+      background: linear-gradient(135deg, #e598b5 0%, #bd7897 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(189, 120, 151, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .celebrate-btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 4px 12px rgba(189, 120, 151, 0.25);
     }
 
     .polaroid-card {
@@ -114,6 +137,7 @@
     .letter-header h3 { color: #bd7897; margin: 0 0 4px 0; font-size: 20px; }
     .letter-body { white-space: pre-wrap; line-height: 1.8; font-size: 14px; color: #6e4c5e; text-align: left; }
 
+    /* Touch Heart */
     .touch-heart {
       position: fixed; font-size: 24px; pointer-events: none;
       animation: touchFloat 1.2s ease-out forwards; z-index: 9999;
@@ -121,6 +145,29 @@
     @keyframes touchFloat {
       0% { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
       100% { opacity: 0; transform: translate(-50%, -100px) scale(1.3); }
+    }
+
+    /* Firework Heart Particle */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 22px;
+      transform: translate(-50%, -50%);
+      animation: burstOut 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes burstOut {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5);
+      }
+      70% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.2) rotate(var(--rot));
+      }
     }
 
     footer { text-align: center; color: #c9a5b5; font-size: 11px; margin-top: 50px; padding-bottom: 20px; }
@@ -148,6 +195,10 @@
     <div class="counter-box">
       <div class="counter-label">เวลาของเราที่เดินด้วยกัน ♡</div>
       <div id="counter">กำลังคำนวณวัน...</div>
+    </div>
+
+    <div class="celebrate-wrap">
+      <button class="celebrate-btn" id="celebrateBtn">กดฉลองครบรอบ 3 เดือน 🎉♡</button>
     </div>
 
     <main>
@@ -240,7 +291,49 @@
     setInterval(updateCounter, 1000);
     updateCounter();
 
+    // เอฟเฟกต์พลุหัวใจ
+    const emojis = ['❤️', '💖', '💗', '💓', '💕', '🤍', '✨', '🌸'];
+    function spawnFirework(x, y, count = 26) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'burst-heart';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const distance = 70 + Math.random() * 140;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance;
+        const rot = (Math.random() - 0.5) * 180;
+
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.fontSize = `${18 + Math.random() * 14}px`;
+        el.style.setProperty('--tx', `${tx}px`);
+        el.style.setProperty('--ty', `${ty}px`);
+        el.style.setProperty('--rot', `${rot}deg`);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1100);
+      }
+    }
+
+    const celebrateBtn = document.getElementById('celebrateBtn');
+    celebrateBtn.addEventListener('click', () => {
+      const rect = celebrateBtn.getBoundingClientRect();
+      // ยิงลูกใหญ่ตรงปุ่ม
+      spawnFirework(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+      // ยิงตามมุมอื่น ๆ ให้ดูเหมือนพลุฉลอง
+      setTimeout(() => {
+        spawnFirework(window.innerWidth * 0.25, window.innerHeight * 0.35, 18);
+      }, 180);
+      setTimeout(() => {
+        spawnFirework(window.innerWidth * 0.75, window.innerHeight * 0.3, 18);
+      }, 360);
+    });
+
+    // หัวใจลอยตอนแตะหน้าจอ
     window.addEventListener('touchstart', (e) => {
+      if (e.target.closest('#celebrateBtn')) return;
       const t = e.touches[0];
       const heart = document.createElement('div');
       heart.className = 'touch-heart';
