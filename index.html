@@ -17,7 +17,7 @@
       flex-direction: column;
       align-items: center;
     }
-    
+
     .container {
       width: min(100% - 24px, 480px);
       margin: 0 auto;
@@ -25,7 +25,6 @@
       position: relative;
     }
 
-    /* Decorative Floating Stickers */
     .sticker {
       position: absolute;
       font-size: 28px;
@@ -44,192 +43,64 @@
       to { transform: translateY(-10px) rotate(5deg); }
     }
 
-    .hero-header {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
+    .hero-header { text-align: center; margin-bottom: 30px; }
     .eyebrow {
-      font-size: 11px;
-      letter-spacing: 4px;
-      color: #c58ca3;
-      font-weight: 600;
-      text-transform: uppercase;
-      margin-bottom: 8px;
+      font-size: 11px; letter-spacing: 4px; color: #c58ca3;
+      font-weight: 600; text-transform: uppercase; margin-bottom: 8px;
     }
+    h1 { color: #bd7897; margin: 0; font-size: 26px; line-height: 1.3; }
+    .subtitle { font-size: 13px; color: #9c7185; margin-top: 6px; }
 
-    h1 {
-      color: #bd7897;
-      margin: 0;
-      font-size: 26px;
-      line-height: 1.3;
-    }
-
-    .subtitle {
-      font-size: 13px;
-      color: #9c7185;
-      margin-top: 6px;
-    }
-
-    /* Polaroid Card */
     .polaroid-card {
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 16px 16px 28px 16px;
+      background: #ffffff; border-radius: 20px; padding: 16px 16px 28px 16px;
       box-shadow: 0 10px 30px rgba(189, 120, 151, 0.12);
-      border: 1px solid #fce8f0;
-      text-align: center;
-      margin-bottom: 30px;
+      border: 1px solid #fce8f0; text-align: center; margin-bottom: 30px;
     }
+    .photo-frame { border-radius: 14px; overflow: hidden; margin-bottom: 16px; line-height: 0; background: #fdf6f8; }
+    .photo-frame img { width: 100%; height: 380px; object-fit: cover; display: block; }
+    .story-date { font-size: 12px; color: #c999af; letter-spacing: 1px; font-style: italic; }
+    .story-title { font-size: 18px; color: #bd7897; margin: 6px 0 0 0; font-weight: 600; }
 
-    .photo-frame {
-      border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 16px;
-      line-height: 0;
-      background: #fdf6f8;
-    }
+    .section-title-wrap { text-align: center; margin: 40px 0 20px; }
+    .section-label { font-size: 11px; letter-spacing: 3px; color: #bd7897; text-transform: uppercase; margin-bottom: 4px; }
+    h2 { font-size: 24px; color: #bd7897; margin: 0; font-weight: 700; }
 
-    .photo-frame img {
-      width: 100%;
-      height: 380px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .story-date {
-      font-size: 12px;
-      color: #c999af;
-      letter-spacing: 1px;
-      font-style: italic;
-    }
-
-    .story-title {
-      font-size: 18px;
-      color: #bd7897;
-      margin: 6px 0 0 0;
-      font-weight: 600;
-    }
-
-    /* Section Styles */
-    .section-title-wrap {
-      text-align: center;
-      margin: 40px 0 20px;
-    }
-
-    .section-label {
-      font-size: 11px;
-      letter-spacing: 3px;
-      color: #bd7897;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    h2 {
-      font-size: 24px;
-      color: #bd7897;
-      margin: 0;
-      font-weight: 700;
-    }
-
-    /* Video Embed */
     .video-container {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(189, 120, 151, 0.15);
-      border: 4px solid #ffffff;
-      background: #000;
-      margin-bottom: 14px;
+      width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 8px 24px rgba(189, 120, 151, 0.15); border: 4px solid #ffffff;
+      background: #000; margin-bottom: 14px;
     }
+    .video-container iframe { width: 100%; height: 100%; border: none; }
+    .video-box { text-align: center; margin-bottom: 40px; }
+    .video-box p { margin: 4px 0 0 0; font-size: 13px; color: #a37c8e; }
 
-    .video-container iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .video-box {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-
-    .video-box p {
-      margin: 4px 0 0 0;
-      font-size: 13px;
-      color: #a37c8e;
-    }
-
-    /* Memory Grid */
-    .memory-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 30px;
-    }
-
+    .memory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 30px; }
     .memory-item {
-      background: #ffffff;
-      padding: 10px;
-      border-radius: 18px;
+      background: #ffffff; padding: 10px; border-radius: 18px;
       box-shadow: 0 6px 20px rgba(189, 120, 151, 0.08);
-      border: 1px solid #fcf0f5;
-      text-align: center;
+      border: 1px solid #fcf0f5; text-align: center;
     }
+    .memory-item img { width: 100%; height: 190px; object-fit: cover; border-radius: 12px; margin-bottom: 8px; }
+    .memory-item span { font-size: 13px; color: #8c6479; display: block; padding-bottom: 4px; }
 
-    .memory-item img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 8px;
-    }
-
-    .memory-item span {
-      font-size: 13px;
-      color: #8c6479;
-      display: block;
-      padding-bottom: 4px;
-    }
-
-    /* Letter Box */
     .letter-card {
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 28px 24px;
-      box-shadow: 0 10px 30px rgba(189, 120, 151, 0.12);
-      border: 1px solid #fce8f0;
+      background: #ffffff; border-radius: 24px; padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(189, 120, 151, 0.12); border: 1px solid #fce8f0;
+    }
+    .letter-header { text-align: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px dashed #fbdbe9; }
+    .letter-header h3 { color: #bd7897; margin: 0 0 4px 0; font-size: 20px; }
+    .letter-body { white-space: pre-wrap; line-height: 1.8; font-size: 14px; color: #6e4c5e; text-align: left; }
+
+    .touch-heart {
+      position: fixed; font-size: 24px; pointer-events: none;
+      animation: touchFloat 1.2s ease-out forwards; z-index: 9999;
+    }
+    @keyframes touchFloat {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -100px) scale(1.3); }
     }
 
-    .letter-header {
-      text-align: center;
-      margin-bottom: 20px;
-      padding-bottom: 15px;
-      border-bottom: 1px dashed #fbdbe9;
-    }
-
-    .letter-header h3 {
-      color: #bd7897;
-      margin: 0 0 4px 0;
-      font-size: 20px;
-    }
-
-    .letter-body {
-      white-space: pre-wrap;
-      line-height: 1.8;
-      font-size: 14px;
-      color: #6e4c5e;
-      text-align: left;
-    }
-
-    footer {
-      text-align: center;
-      color: #c9a5b5;
-      font-size: 11px;
-      margin-top: 50px;
-      padding-bottom: 20px;
-    }
+    footer { text-align: center; color: #c9a5b5; font-size: 11px; margin-top: 50px; padding-bottom: 20px; }
 
     @media (max-width: 400px) {
       .memory-item img { height: 150px; }
@@ -238,10 +109,7 @@
   </style>
 </head>
 <body>
-
   <div class="container">
-    
-    <!-- Floating Decorative Stickers -->
     <div class="sticker sticker-bear">🧸</div>
     <div class="sticker sticker-heart-1">🤍</div>
     <div class="sticker sticker-star">🌸</div>
@@ -254,7 +122,6 @@
       <p class="subtitle">ของขวัญเล็ก ๆ ที่เก็บเรื่องราวของเราสองคนไว้ในวันพิเศษวันเดียวกัน ♡</p>
     </header>
 
-    <!-- Hero Polaroid -->
     <main>
       <section class="polaroid-card">
         <div class="photo-frame">
@@ -264,26 +131,23 @@
         <h2 class="story-title">ปีใหม่ปีนี้ มีเธออยู่ในเรื่องราวด้วย ♡</h2>
       </section>
 
-      <!-- Video / Song Section -->
       <section class="video-box">
         <div class="section-title-wrap">
           <div class="section-label">A Song For Us ♡</div>
           <h2>เพลงที่อยากให้เป็นส่วนหนึ่งของความทรงจำเรา</h2>
         </div>
-        
+
         <div class="video-container">
-          <!-- เปลี่ยน ID ต่อท้าย embed/ เป็นรหัสวิดีโอ YouTube ของคุณ -->
-          <iframe 
-            src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
-            title="Our Song" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          <iframe
+            src="https://www.youtube.com/embed/MFtfIpt7DfY"
+            title="Our Song"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen>
           </iframe>
         </div>
         <p>กดเล่นเพลงได้ตรงนี้เลยนะ ♡</p>
       </section>
 
-      <!-- Memories Grid -->
       <section>
         <div class="section-title-wrap">
           <div class="section-label">ความทรงจำเล็ก ๆ ที่มีความหมาย</div>
@@ -310,7 +174,6 @@
         </div>
       </section>
 
-      <!-- Letter Section -->
       <section class="letter-card">
         <div class="letter-header">
           <h3>A Letter For You ♡</h3>
@@ -328,8 +191,19 @@
       Here's to more memories together ♡<br>
       Happy New Year · 2027
     </footer>
-
   </div>
 
+  <script>
+    window.addEventListener('touchstart', (e) => {
+      const t = e.touches[0];
+      const heart = document.createElement('div');
+      heart.className = 'touch-heart';
+      heart.textContent = '❤️';
+      heart.style.left = `${t.clientX}px`;
+      heart.style.top = `${t.clientY}px`;
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1200);
+    }, { passive: true });
+  </script>
 </body>
 </html>
