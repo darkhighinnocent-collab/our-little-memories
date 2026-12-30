@@ -1,1 +1,48 @@
-
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff3f7">
+<title>Our Little Memories ♡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(145deg,#fff8fb,#ffe8f0);font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif;color:#76515f}
+.card{width:min(100%,440px);padding:30px 23px;border:1px solid #f7d5e1;border-radius:26px;background:#fffdfd;box-shadow:0 16px 45px #d78da522;text-align:center}
+.small{font-size:12px;letter-spacing:2.5px;color:#c58b9f}
+h1{font-size:26px;margin:10px 0 6px;color:#bd7892}
+.sub{margin:0 0 22px;color:#a77b8b}
+.envelope{position:relative;width:190px;height:125px;margin:22px auto 18px;background:#f5c8d8;border-radius:8px;display:grid;place-items:center;overflow:hidden;box-shadow:0 8px 18px #c77b9722}
+.envelope:before{content:"";position:absolute;inset:0;background:#f9dce6;clip-path:polygon(0 0,50% 58%,100% 0)}
+.envelope:after{content:"";position:absolute;inset:0;background:#efb7cb;clip-path:polygon(0 100%,50% 48%,100% 100%)}
+.heart{z-index:1;font-size:36px}
+button{border:0;border-radius:999px;padding:12px 24px;background:#d98eaa;color:white;font-size:15px;font-weight:600;cursor:pointer}
+.letter{display:none;margin-top:22px;padding:21px 18px;border-radius:18px;background:#fff3f7;border:1px solid #f6d8e3;line-height:1.95;text-align:left;white-space:pre-line;font-size:15px}
+.letter.show{display:block;animation:fade .5s ease}
+.letter h2{text-align:center;color:#bd7892;font-size:20px;margin:0 0 15px}
+.footer{margin-top:23px;font-size:12px;color:#c29aaa}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="small">A LITTLE WEBSITE FOR US</div>
+  <h1>Our Little Memories ♡</h1>
+  <p class="sub">มีจดหมายเล็ก ๆ อยากให้ยูอ่านนะ 💌</p>
+  <div class="envelope"><span class="heart">♡</span></div>
+  <button id="openBtn" type="button">เปิดจดหมาย 💗</button>
+  <section class="letter" id="letter">
+    <h2>สุขสันต์วันครบรอบ 3 เดือนนะคั้บที่รัก ♡</h2>
+สุขสันต์วันครบรอบ3เดือนนะคั้บที่รัก ตลอดเวลาที่ผ่านตั้งเเต่รู้จักกันเรามีความสุขมากจริงๆเเบบที่ไม่เคยมีมาก่อน เรารู้จักกันมาก็ครึ่งปีได้เเล้วระหว่างทางก็มีไม่พอใจกันบ้าง ทะเลาะกันบ้างเเละก็ไม่เข้าใจกันบ้างเเต่ก็ขอบคุณนะที่ยังอยู่ข้างๆกัน ไม่ทิ้งกันไปไหนถึงเเม้จะมีช่วงเวลาที่เราห่างกันบ้าง เเต่ก็ปฎิเสธไม่ได้ว่าช่วงเวลาพวกนั้นมันทำให้เราเข้าใจกันมากขึ้นเเบบมากๆ มันทำให่เราอยากจะทำความเข้าใจกันมากขึ้น ขอบคุณมากจริงๆนะคั้บ ระหว่างทางที่ผ่านมาเราอาจจะมีทำไม่ดีต่อยูบ้าง ทำอะไรที่มันไม่ให้เกียรติยูบ้างขอโทษจริงๆ เเล้วก็ขอบคุณที่พร้อมจะรับฟังเเล้วพร้อมจะเเก้ไขไปด้วยกัน เราดีใจมากๆที่ได้มารู้จักยูเเล้วก็ได้ยูเป็นเเฟน เราคิดว่าเราโชคดีมากๆ ขอบคุณทุกช่วงเวลาดีๆที่มีให้กันทคอยซับพอร์ตกัน คอยดูเเลเราในวันที่เราป่วย คอยเป็นห่วงเราตลอดขอบคุณมากๆนะคะสุดท้ายเราอยากจะบอกว่าเรารักยูมากจริงๆ เราอยากจะอยู่กับยูไปให้นานที่สุด เราอยากให้ยูอยู่ในวันที่เราสำเร็จ เเล้วเราก็อยากจะอยู่ดูยูในวันที่ยูสำเร็จเหมือนกัน เราอยากจะคอยซัพพอร์ตยู อยากคอยช่วยยูในทุกๆเรื่อง ถึงเเม้จะช่วยอะไรยูไม่ค่อยได้ก็ตาม เเต่ทุกอย่างที่เราทำเราหวังดีกับยูจริงๆขอบคุณสำหรับทุกอย่างนะคะ เค้ารักเธอนะคั้บ 🫶🏻
+  </section>
+  <div class="footer">made with love · our little memories ♡</div>
+</main>
+<script>
+document.getElementById('openBtn').addEventListener('click',function(){
+  const letter=document.getElementById('letter');
+  letter.classList.toggle('show');
+  this.textContent=letter.classList.contains('show')?'ปิดจดหมาย ♡':'เปิดจดหมาย 💗';
+});
+</script>
+</body>
+</html>
