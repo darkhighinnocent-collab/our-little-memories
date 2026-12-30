@@ -48,7 +48,7 @@
       font-size: 11px; letter-spacing: 4px; color: #c58ca3;
       font-weight: 600; text-transform: uppercase; margin-bottom: 8px;
     }
-    h1 { color: #bd7897; margin: 0; font-size: 26px; line-height: 1.3; }
+    h1 { color: #bd7897; margin: 0; font-size: 28px; line-height: 1.3; }
     .subtitle { font-size: 13px; color: #9c7185; margin-top: 6px; }
 
     /* Counter Box */
@@ -140,12 +140,11 @@
     <div class="sticker sticker-heart-2">🎀</div>
 
     <header class="hero-header">
-      <div class="eyebrow">A LITTLE MEMORY OF US</div>
-      <h1>Happy 3 Months<br>& Happy New Year</h1>
-      <p class="subtitle">ของขวัญเล็ก ๆ ที่เก็บเรื่องราวของเราสองคนไว้ในวันพิเศษวันเดียวกัน ♡</p>
+      <div class="eyebrow">OUR SPECIAL DAY</div>
+      <h1>Happy 3 Months<br>Anniversary ♡</h1>
+      <p class="subtitle">บันทึกความทรงจำดี ๆ ระหว่างเราสองคน ♡</p>
     </header>
 
-    <!-- Real-time counter -->
     <div class="counter-box">
       <div class="counter-label">เวลาของเราที่เดินด้วยกัน ♡</div>
       <div id="counter">กำลังคำนวณวัน...</div>
@@ -156,14 +155,14 @@
         <div class="photo-frame">
           <img src="photo-1.jpg" alt="รูปคู่ของเรา" />
         </div>
-        <div class="story-date">01.01 · our little story</div>
-        <h2 class="story-title">ปีใหม่ปีนี้ มีเธออยู่ในเรื่องราวด้วย ♡</h2>
+        <div class="story-date">our little story</div>
+        <h2 class="story-title">ทุกช่วงเวลามีเธออยู่ด้วยเสมอ ♡</h2>
       </section>
 
       <section class="video-box">
         <div class="section-title-wrap">
           <div class="section-label">A Song For Us ♡</div>
-          <h2>เพลงที่อยากให้เป็นส่วนหนึ่งของความทรงจำเรา</h2>
+          <h2>เพลงที่แทนความรู้สึกของเรา</h2>
         </div>
 
         <div class="video-container">
@@ -174,13 +173,13 @@
             allowfullscreen>
           </iframe>
         </div>
-        <p>กดเล่นเพลงได้ตรงนี้เลยนะ ♡</p>
+        <p>กดฟังเพลงตรงนี้ได้เลยนะ ♡</p>
       </section>
 
       <section>
         <div class="section-title-wrap">
           <div class="section-label">ความทรงจำเล็ก ๆ ที่มีความหมาย</div>
-          <h2>Our Little Memories</h2>
+          <h2>Our Memories</h2>
         </div>
 
         <div class="memory-grid">
@@ -217,27 +216,24 @@
     </main>
 
     <footer>
-      Here's to more memories together ♡<br>
-      Happy New Year · 2027
+      Here's to more memories together ♡
     </footer>
   </div>
 
   <script>
-    // ตั้งค่าวันเริ่มต้น (ปรับวันที่ตรงนี้ได้เลย)
     const startDate = new Date('2026-10-01T00:00:00+07:00');
 
     function updateCounter() {
       const now = new Date();
       const diff = now - startDate;
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / 1000 / 60) % 60);
+      const totalHours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
       const seconds = Math.floor((diff / 1000) % 60);
 
       const counterEl = document.getElementById('counter');
       if (counterEl) {
-        counterEl.textContent = `${days} วัน ${hours} ชั่วโมง ${minutes} นาที ${seconds} วินาที`;
+        counterEl.textContent = `${totalHours} ชั่วโมง ${minutes} นาที ${seconds} วินาที`;
       }
     }
 
