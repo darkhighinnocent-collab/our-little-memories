@@ -1,3 +1,4 @@
+<!doctype html>
 <html lang="th">
 <head>
   <meta charset="utf-8" />
@@ -98,6 +99,21 @@
       box-shadow: 0 4px 12px rgba(184, 98, 135, 0.2);
     }
 
+    /* Audio Player */
+    .music-box { text-align: center; margin-bottom: 40px; }
+    .audio-container {
+      margin: 14px auto 0;
+      max-width: 320px;
+      display: flex;
+      justify-content: center;
+    }
+    audio {
+      width: 100%;
+      border-radius: 999px;
+      filter: hue-rotate(305deg) saturate(0.8);
+    }
+    .music-box p { margin: 8px 0 0 0; font-size: 13px; color: #a17084; }
+
     /* Flip Polaroid Grid */
     .memory-grid {
       display: grid;
@@ -169,19 +185,9 @@
       text-align: center;
     }
 
-    .section-title-wrap { text-align: center; margin: 40px 0 20px; }
+    .section-title-wrap { text-align: center; margin: 40px 0 10px; }
     .section-label { font-size: 11px; letter-spacing: 3px; color: #d17b9b; text-transform: uppercase; margin-bottom: 4px; }
     h2 { font-size: 24px; color: #5c3747; margin: 0; font-weight: 700; }
-
-    /* Video Container */
-    .video-container {
-      width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden;
-      box-shadow: 0 8px 24px rgba(184, 98, 135, 0.15); border: 2px solid #ffffff;
-      background: #eee; margin-bottom: 14px;
-    }
-    .video-container iframe { width: 100%; height: 100%; border: none; }
-    .video-box { text-align: center; margin-bottom: 40px; }
-    .video-box p { margin: 4px 0 0 0; font-size: 13px; color: #a17084; }
 
     /* Envelope Letter Card */
     .letter-card {
@@ -278,21 +284,16 @@
     </div>
 
     <main>
-      <section class="video-box">
+      <section class="music-box">
         <div class="section-title-wrap">
           <div class="section-label">A Song For Us ♡</div>
           <h2>เพลงที่แทนความรู้สึกของเรา</h2>
         </div>
 
-        <div class="video-container">
-          <iframe
-            src="https://www.youtube.com/embed/MFtfIpt7DfY"
-            title="Our Song"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
+        <div class="audio-container">
+          <audio controls src="Y2Mate.is - PUN - DAY ONE.mp3"></audio>
         </div>
-        <p>กดฟังเพลงตรงนี้ได้เลยนะ ♡</p>
+        <p>กดเล่นเพลงตรงนี้ได้เลยนะ ♡</p>
       </section>
 
       <section>
@@ -302,13 +303,150 @@
         </div>
 
         <div class="memory-grid">
-          <!-- รูปที่ 1 -->
           <div>
             <div class="polaroid" onclick="this.classList.toggle('flipped')">
               <div class="polaroid-inner">
                 <div class="polaroid-front"><img src="photo-1.jpg" alt="memory 1" /></div>
                 <div class="polaroid-back"><p>ขอบคุณนะที่ไม่ยอมปล่อยมือกัน 🤝❤️</p></div>
               </div>
+            </div>
+            <div class="memory-caption">แตะเพื่อพลิกดูข้อความ ♡</div>
+          </div>
+
+          <div>
+            <div class="polaroid" onclick="this.classList.toggle('flipped')">
+              <div class="polaroid-inner">
+                <div class="polaroid-front"><img src="photo-2.jpg" alt="memory 2" /></div>
+                <div class="polaroid-back"><p>ทุกวันที่มียูมันดีมากจริง ๆ ✨🥰</p></div>
+              </div>
+            </div>
+            <div class="memory-caption">แตะเพื่อพลิกดูข้อความ ♡</div>
+          </div>
+
+          <div>
+            <div class="polaroid" onclick="this.classList.toggle('flipped')">
+              <div class="polaroid-inner">
+                <div class="polaroid-front"><img src="photo-2.jpg" alt="memory 3" /></div>
+                <div class="polaroid-back"><p>ยูเข้ามาเปลี่ยนอะไรเราเยอะมาก ๆ ซึ่งมันเป็นข้อดีนะ ขอบคุณนะ 🌱🧸</p></div>
+              </div>
+            </div>
+            <div class="memory-caption">แตะเพื่อพลิกดูข้อความ ♡</div>
+          </div>
+
+          <div>
+            <div class="polaroid" onclick="this.classList.toggle('flipped')">
+              <div class="polaroid-inner">
+                <div class="polaroid-front"><img src="photo-3.jpg" alt="memory 4" /></div>
+                <div class="polaroid-back"><p>ขอบคุณสำหรับทุก ๆ อย่างนะคะ ยูเป็นแฟนที่ดีที่สุดที่เราเคยมีมาเลย 🥺💖</p></div>
+              </div>
+            </div>
+            <div class="memory-caption">แตะเพื่อพลิกดูข้อความ ♡</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="letter-card" id="letterCard">
+        <div class="letter-header">
+          <h3>A Letter For You ♡</h3>
+          <span>ข้อความเล็ก ๆ จากใจ</span>
+        </div>
+        
+        <div class="envelope-btn" id="envelopeBtn">
+          ✉️ แตะเพื่อแกะซองจดหมาย ♡
+        </div>
+
+        <div class="letter-body" id="letterBody">
+ถึงยูคนพิเศษของเรา ♡
+
+สุขสันต์วันครบรอบ 3 เดือนนะคับที่รัก ตลอดเวลาที่ผ่านมาตั้งแต่รู้จักกันเรามีความสุขมากๆแบบที่ไม่เคยมาก่อน เรารู้จักกันมากึ่งปีได้แล้วระหว่างทางก็ไม่พอใจกันบ้าง ทะเลาะกันบ้างและก็ไม่เข้าใจกันบ้างแต่ก็ขอบคุณนะที่ยังอยู่ข้างๆกัน ไม่ทิ่งกันไปไหนถึงแม้จะมีช่วงเวลาที่เราห่างกันบ้าง แต่ก็ปฏิเสธไม่ได้ว่าช่วงเวลาเหล่านั้นทำให้เราเข้าใจกันมากขึ้นแบบมากๆ มันทำให้เราอยากจะทำความเข้าใจกันมากขึ้น ขอบคุณมากๆจริงๆคับ ระหว่างทางที่ผ่านมาอาจจะมีทำไม่ดีต่อบ้าง ทำอะไรที่มันไม่เกียรติบ้างขอโทษจริงๆ แล้วก็ขอบคุณที่พร้อมจะฟังแล้วพร้อมจะแก้ไขไปด้วยกัน เราดีใจมากๆที่ได้มารู้จักมึงได้เป็นแฟนเรา คิดว่าเราโชคดีมากๆ ขอบคุณทุกช่วงเวลาดีๆที่มีให้กันคอยซัพพอร์ตกัน คอยดูแลเราในวันที่เราป่วย คอยเป็นห่วงเราตลอดขอบคุณมากๆนะคับสุดท้ายอยากจะบอกว่าเรารักมึงมากๆจริงๆ เราอยากจะอยู่กับมึงไปนานที่สุด เราอยากให้อยู่ในวันที่เราสำเร็จ แล้วเราก็อยากจะมาอยู่ดูมึงในวันที่มึงสำเร็จเหมือนกัน เราอยากจะคอยซัพพอร์ตยู อยู่คอยช่วยยูในทุกๆเรื่อง ถึงแม้ว่าจะช่วยอะไรค่อยไม่ได้ก็ตาม แต่ทุกอย่างที่เราทำเราหวังดีกับยูจริงๆขอบคุณสำหรับทุกอย่างนะคะ เค้ารักเธอนะคับ ♡
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Here's to more memories together ♡
+    </footer>
+  </div>
+
+  <script>
+    const startDate = new Date('2026-10-01T00:00:00+07:00');
+
+    function updateCounter() {
+      const now = new Date();
+      const diff = Math.max(0, now - startDate);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      const counterEl = document.getElementById('counter');
+      if (counterEl) {
+        counterEl.textContent = `${days} วัน ${hours} ชั่วโมง ${minutes} นาที ${seconds} วินาที`;
+      }
+    }
+
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    const envelopeBtn = document.getElementById('envelopeBtn');
+    const letterCard = document.getElementById('letterCard');
+    envelopeBtn.addEventListener('click', () => {
+      letterCard.classList.toggle('is-open');
+    });
+
+    const emojis = ['❤️', '💖', '💗', '💓', '💕', '🤍', '✨', '🌸'];
+    function spawnFirework(x, y, count = 26) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'burst-heart';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const distance = 70 + Math.random() * 140;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance;
+        const rot = (Math.random() - 0.5) * 180;
+
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.fontSize = `${18 + Math.random() * 14}px`;
+        el.style.setProperty('--tx', `${tx}px`);
+        el.style.setProperty('--ty', `${ty}px`);
+        el.style.setProperty('--rot', `${rot}deg`);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1100);
+      }
+    }
+
+    const celebrateBtn = document.getElementById('celebrateBtn');
+    celebrateBtn.addEventListener('click', () => {
+      const rect = celebrateBtn.getBoundingClientRect();
+      spawnFirework(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+      setTimeout(() => {
+        spawnFirework(window.innerWidth * 0.25, window.innerHeight * 0.35, 18);
+      }, 180);
+      setTimeout(() => {
+        spawnFirework(window.innerWidth * 0.75, window.innerHeight * 0.3, 18);
+      }, 360);
+    });
+
+    window.addEventListener('touchstart', (e) => {
+      if (e.target.closest('#celebrateBtn') || e.target.closest('.polaroid')) return;
+      const t = e.touches[0];
+      const heart = document.createElement('div');
+      heart.className = 'touch-heart';
+      heart.textContent = '❤️';
+      heart.style.left = `${t.clientX}px`;
+      heart.style.top = `${t.clientY}px`;
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1200);
+    }, { passive: true });
+  </script>
+</body>
+</html>
+div>
             </div>
             <div class="memory-caption">แตะเพื่อพลิกดูข้อความ ♡</div>
           </div>
