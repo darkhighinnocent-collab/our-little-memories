@@ -265,14 +265,31 @@
     }
 
     .melody-body {
-      background: rgba(255, 255, 255, 0.75);
+      background-image: url('bcf1bbdb2f21752d72592127db605d95.jpg');
+      background-size: cover;
+      background-position: center;
       border-radius: 20px;
-      padding: 18px;
+      padding: 20px;
+      border: 1px solid rgba(223, 155, 183, 0.5);
+    }
+
+    .melody-inner-card {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 16px;
+      padding: 20px;
       border: 1px solid rgba(223, 155, 183, 0.4);
-      font-size: 14.5px;
+      font-size: 14px;
       color: #5c3747;
       line-height: 1.85;
       text-align: left;
+    }
+
+    .melody-char-img {
+      width: 160px;
+      display: block;
+      margin: 0 auto;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(92, 55, 71, 0.15);
     }
 
     /* Touch Heart */
@@ -426,7 +443,13 @@
         </div>
 
         <div class="melody-body" id="melodyBody">
+          <div class="melody-inner-card">
+            <img src="db9006ff39e890f9d6d63db1ee2ca5d2.jpg" alt="My Melody 1" class="melody-char-img" /><br>
+            <img src="53a107743b24465e6f9ae85782f6a461.jpg" alt="My Melody 2" class="melody-char-img" style="margin-top: 12px; margin-bottom: 12px;" /><br>
+            <img src="3854bedfbc84bc5ef5ea53d1de083f9a.jpg" alt="My Melody 3" class="melody-char-img" style="margin-bottom: 12px;" /><br>
+            <img src="0518bba5eb25ba2541ecc70b4a8c53b8.jpg" alt="My Melody 4" class="melody-char-img" /><br>
 ถ้ายูเปิดมาอ่านข้อความนี้แปลว่าเรากำลังไม่เข้าใจกันอยู่ หรืออยู่ในสถานการณ์ที่เรายังคุยกันยังโอ๋กันไม่ได้ เราอยากจะบอกยูว่าเราไม่รู้หรอกว่าตอนนั้นเราทะเลาะกันเรื่องอะไรเเต่อยากให้ยูรู้เอาไว้ว่าเรารักยูมากจริงๆ ทุกสิ่งทุกอย่างที่เราทำไปก็ทำไปเพื่อตัวยูเอง เพราะงั้นโกรธเราได้เลยเเต่อย่าโกรธเรานานเกินไปนะคะ โอ๋เอ๋ๆน้าคนเก่ง เราอยากให้ยูคิดถึงช่วงเวลาที่เราผ่านมันมาด้วยกัน ช่วงที่มันยากเเต่พวกเราก็จับมือช่วยกันผ่านมันมาได้ ตอนนี้ยูอาจจะกำลังกังวลว่าเราจะรักยูน้อยลงรึป่าว เเต่เราจะบอกยูว่าตลอดเวลาที่ผ่านมาเราไม่เคยรักยูน้อยลงเลยเเม้เเต่นิดเดียว มีเเต่ผูกพันมากขึ้น รักมากขึ้น รักจนกลัวว่าวันนึงเราจะเสียยูไปเเล้วเราอยู่ต่อไม่ได้ ไม่คิดมากนะคนดีของเรา เราจะรักยูไปตลอด จนกว่ายูจะหมดรักเราเลย ถ้าอ่านมาถึงตรงนี้เเล้วเราอยากจะบอกยูว่า เราไม่รู้นะว่าตอนนี้เรากำลังทะเลาะอะไรกันอยู่เเต่ขอให้ตอนนั้นเรายังจับมือกันไว้เเน่นๆเหมือนเดิม ♡
+          </div>
         </div>
       </section>
     </main>
@@ -527,15 +550,4 @@
 
     window.addEventListener('touchstart', (e) => {
       if (e.target.closest('#celebrateBtn') || e.target.closest('.polaroid') || e.target.closest('#playBtn')) return;
-      const t = e.touches[0];
-      const heart = document.createElement('div');
-      heart.className = 'touch-heart';
-      heart.textContent = '❤️';
-      heart.style.left = `${t.clientX}px`;
-      heart.style.top = `${t.clientY}px`;
-      document.body.appendChild(heart);
-      setTimeout(() => heart.remove(), 1200);
-    }, { passive: true });
-  </script>
-</body>
-</html>
+      const t = e.touches
