@@ -17,327 +17,100 @@
       flex-direction: column;
       align-items: center;
     }
-
-    .container {
-      width: min(100% - 24px, 480px);
-      margin: 0 auto;
-      padding: 24px 0;
-      position: relative;
-    }
-
-    .sticker {
-      position: absolute;
-      font-size: 28px;
-      pointer-events: none;
-      z-index: 10;
-      animation: float 4s ease-in-out infinite alternate;
-      opacity: 0.85;
-    }
-    .sticker-bear { top: 60px; left: -10px; animation-delay: 0.5s; font-size: 36px; }
-    .sticker-heart-1 { top: 180px; right: 5px; animation-delay: 1.2s; font-size: 24px; }
-    .sticker-star { top: 400px; left: 10px; animation-delay: 2s; font-size: 28px; }
-    .sticker-bear-2 { top: 650px; right: 0px; animation-delay: 0.8s; font-size: 34px; }
-    .sticker-heart-2 { top: 850px; left: 5px; animation-delay: 1.7s; font-size: 24px; }
-
-    @keyframes float {
-      from { transform: translateY(0px) rotate(-5deg); }
-      to { transform: translateY(-10px) rotate(5deg); }
-    }
-
+    .container { width: min(100% - 24px, 480px); margin: 0 auto; padding: 24px 0; position: relative; }
     .hero-header { text-align: center; margin-bottom: 24px; }
-    .eyebrow {
-      font-size: 11px; letter-spacing: 4px; color: #d17b9b;
-      font-weight: 600; text-transform: uppercase; margin-bottom: 8px;
-    }
-    h1 { color: #5c3747; margin: 0; font-size: 28px; line-height: 1.3; text-shadow: 0 2px 10px rgba(255,255,255,0.5); }
+    .eyebrow { font-size: 11px; letter-spacing: 4px; color: #d17b9b; font-weight: 600; margin-bottom: 8px; }
+    h1 { color: #5c3747; margin: 0; font-size: 28px; line-height: 1.3; }
     .subtitle { font-size: 13px; color: #a17084; margin-top: 6px; }
 
-    /* Counter Box */
     .counter-box {
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(223, 155, 183, 0.4);
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(223,155,183,0.45);
       border-radius: 20px;
       padding: 16px 20px;
       margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(223, 155, 183, 0.15);
       text-align: center;
-      backdrop-filter: blur(10px);
     }
-    .counter-label {
-      font-size: 11px;
-      letter-spacing: 2px;
-      color: #c97f9c;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    #counter {
-      font-size: 17px;
-      font-weight: 600;
-      color: #7a4f61;
-    }
+    .counter-label { font-size: 11px; letter-spacing: 2px; color: #c97f9c; margin-bottom: 6px; }
+    #counter { font-size: 17px; font-weight: 600; color: #7a4f61; }
 
-    /* Celebrate Button */
-    .celebrate-wrap {
-      text-align: center;
-      margin-bottom: 28px;
+    .celebrate-wrap { text-align: center; margin-bottom: 28px; }
+    .celebrate-btn, .play-btn, .envelope-btn, .melody-read-btn {
+      cursor: pointer;
+      touch-action: manipulation;
+      font-family: inherit;
     }
     .celebrate-btn {
       background: linear-gradient(135deg, #df9bb7 0%, #b86287 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 26px;
-      font-size: 15px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(184, 98, 135, 0.25);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .celebrate-btn:active {
-      transform: scale(0.95);
-      box-shadow: 0 4px 12px rgba(184, 98, 135, 0.2);
+      color: #fff; border: none; border-radius: 999px;
+      padding: 12px 26px; font-size: 15px; font-weight: 600;
     }
 
-    /* Custom Audio Player */
     .music-box { text-align: center; margin-bottom: 40px; }
     .section-title-wrap { text-align: center; margin: 40px 0 10px; }
-    .section-label { font-size: 11px; letter-spacing: 3px; color: #d17b9b; text-transform: uppercase; margin-bottom: 4px; }
+    .section-label { font-size: 11px; letter-spacing: 3px; color: #d17b9b; margin-bottom: 4px; }
     h2 { font-size: 24px; color: #5c3747; margin: 0; font-weight: 700; }
-
-    .custom-audio-wrap {
-      display: flex;
-      justify-content: center;
-      margin: 16px 0;
-    }
-
+    .custom-audio-wrap { display: flex; justify-content: center; margin: 16px 0; }
     .play-btn {
       background: linear-gradient(135deg, #f7d1e3 0%, #eb9fc0 100%);
-      border: 1.5px solid #ffffff;
-      color: #7a4f61;
-      padding: 12px 28px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 15px rgba(184, 98, 135, 0.2);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1.5px solid #fff; color: #7a4f61;
+      padding: 12px 28px; border-radius: 999px; font-size: 15px; font-weight: 600;
     }
 
-    .play-btn:active {
-      transform: scale(0.95);
-      box-shadow: 0 2px 8px rgba(184, 98, 135, 0.2);
-    }
-    .music-box p { margin: 8px 0 0 0; font-size: 13px; color: #a17084; }
-
-    /* Flip Polaroid Grid */
-    .memory-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 30px;
-    }
-
-    .polaroid {
-      perspective: 1000px;
-      cursor: pointer;
-      background: transparent;
-      padding: 0;
-      box-shadow: none;
-    }
+    .memory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 30px; }
+    .polaroid { perspective: 1000px; cursor: pointer; }
     .polaroid-inner {
-      position: relative;
-      width: 100%;
-      height: 250px;
-      text-align: center;
+      position: relative; width: 100%; height: 250px;
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
       transform-style: preserve-3d;
     }
-    .polaroid.flipped .polaroid-inner {
-      transform: rotateY(180deg);
-    }
+    .polaroid.flipped .polaroid-inner { transform: rotateY(180deg); }
     .polaroid-front, .polaroid-back {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(184, 98, 135, 0.15);
+      position: absolute; width: 100%; height: 100%;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 16px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background: #fff; border: 1px solid rgba(223,155,183,0.4);
     }
-    .polaroid-front {
-      background: #ffffff;
-      border: 1px solid rgba(223, 155, 183, 0.4);
-    }
-    .polaroid-front img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .polaroid-back {
-      background: #ffffff;
-      color: #7a4f61;
-      transform: rotateY(180deg);
-      padding: 16px;
-      border: 1px solid rgba(223, 155, 183, 0.4);
-      text-align: center;
-    }
-    .polaroid-back p {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.6;
-      color: #7a4f61;
-      font-weight: 400;
-    }
-    .memory-caption {
-      font-size: 11px;
-      color: #c97f9c;
-      margin-top: 6px;
-      text-align: center;
-    }
+    .polaroid-front img { width: 100%; height: 100%; object-fit: cover; }
+    .polaroid-back { transform: rotateY(180deg); padding: 16px; text-align: center; }
+    .memory-caption { font-size: 11px; color: #c97f9c; margin-top: 6px; text-align: center; }
 
-    /* Envelope Letter Card */
     .letter-card {
-      background: rgba(255, 255, 255, 0.85);
-      border-radius: 24px;
-      padding: 28px 24px;
-      box-shadow: 0 10px 30px rgba(184, 98, 135, 0.15);
-      border: 1px solid rgba(223, 155, 183, 0.4);
-      text-align: center;
-      backdrop-filter: blur(10px);
-      margin-bottom: 24px;
+      background: rgba(255,255,255,0.88); border-radius: 24px; padding: 28px 24px;
+      border: 1px solid rgba(223,155,183,0.4); text-align: center; margin-bottom: 24px;
     }
-    .letter-header { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed rgba(223, 155, 183, 0.3); }
-    .letter-header h3 { color: #5c3747; margin: 0 0 4px 0; font-size: 20px; }
-
     .envelope-btn {
       background: linear-gradient(135deg, #f7d1e3 0%, #eb9fc0 100%);
-      border: 1px solid #ffffff;
-      color: #7a4f61;
-      border-radius: 999px;
-      padding: 12px 28px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-block;
-      margin: 12px auto;
-      transition: all 0.2s;
+      border: 1px solid #fff; color: #7a4f61; border-radius: 999px;
+      padding: 12px 28px; font-size: 15px; font-weight: 600; margin: 12px auto;
     }
-    .envelope-btn:active { transform: scale(0.95); }
-
-    .letter-body {
-      white-space: pre-wrap; line-height: 1.8; font-size: 14px; color: #7a4f61; text-align: left;
-      display: none;
-      margin-top: 0;
-    }
-
+    .letter-body, .melody-body, .melody-inner-card { display: none; }
+    .letter-body { white-space: pre-wrap; line-height: 1.8; font-size: 14px; text-align: left; margin-top: 18px; }
     .letter-card.is-open .envelope-btn { display: none; }
-    .letter-card.is-open .letter-body { display: block; margin-top: 18px; }
+    .letter-card.is-open .letter-body, .letter-card.is-open .melody-body { display: block; margin-top: 18px; }
 
-    /* Safe Space Theme My Melody */
     .safe-space-melody {
       margin-top: 35px;
       background: linear-gradient(135deg, #fff2f7 0%, #fae1ec 50%, #f7d1e3 100%);
       border: 2px solid #df9bb7;
-      box-shadow: 0 12px 36px rgba(223, 155, 183, 0.3);
     }
-
-    .melody-header {
-      border-bottom: 2px dashed rgba(223, 155, 183, 0.5) !important;
-    }
-
-    .melody-icon {
-      font-size: 32px;
-      display: block;
-      margin-bottom: 6px;
-    }
-
     .melody-body {
-      background-image: url('bcf1bbdb2f21752d72592127db605d95.jpg');
-      background-size: cover;
-      background-position: center;
-      border-radius: 20px;
-      padding: 20px;
-      border: 1px solid rgba(223, 155, 183, 0.5);
-      display: none;
-      margin-top: 0;
+      background: rgba(255,255,255,0.65);
+      border-radius: 20px; padding: 20px; border: 1px solid rgba(223,155,183,0.5);
     }
-
-    .letter-card.is-open .melody-body {
-      display: block;
-      margin-top: 18px;
-    }
-
-    .melody-gallery {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .melody-char-img {
-      width: 160px;
-      display: block;
-      margin: 0 auto;
-      border-radius: 16px;
-      box-shadow: 0 4px 12px rgba(92, 55, 71, 0.15);
-    }
-
+    .melody-char-img { width: 160px; display: block; margin: 0 auto 14px; border-radius: 16px; }
     .melody-read-btn {
-      background: #ffffff;
-      border: 1.5px solid #df9bb7;
-      color: #5c3747;
-      border-radius: 999px;
-      padding: 12px 26px;
-      font-size: 14px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      display: inline-block;
-      margin: 12px auto;
-      box-shadow: 0 4px 12px rgba(184, 98, 135, 0.15);
-      transition: transform 0.15s ease;
+      background: #fff; border: 1.5px solid #df9bb7; color: #5c3747;
+      border-radius: 999px; padding: 12px 26px; font-size: 14px; font-weight: 600;
     }
-    .melody-read-btn:active { transform: scale(0.95); }
-
     .melody-inner-card {
-      background: rgba(255, 255, 255, 0.9);
-      border-radius: 16px;
-      padding: 18px;
-      border: 1px solid rgba(223, 155, 183, 0.4);
-      font-size: 14px;
-      color: #5c3747;
-      line-height: 1.85;
-      text-align: left;
-      white-space: pre-wrap;
-      display: none;
-      margin-top: 12px;
+      background: rgba(255,255,255,0.92); border-radius: 16px; padding: 18px;
+      font-size: 14px; color: #5c3747; line-height: 1.85; text-align: left;
+      white-space: pre-wrap; margin-top: 12px;
     }
+    .melody-inner-card.is-revealed { display: block; }
 
-    .melody-inner-card.is-revealed {
-      display: block;
-    }
-
-    /* Touch Heart */
-    .touch-heart {
-      position: fixed; font-size: 24px; pointer-events: none;
-      animation: touchFloat 1.2s ease-out forwards; z-index: 9999;
-    }
-    @keyframes touchFloat {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
-      100% { opacity: 0; transform: translate(-50%, -100px) scale(1.3); }
-    }
-
-    /* Firework Heart Particle */
     .burst-heart {
       position: fixed; pointer-events: none; z-index: 9999; font-size: 22px;
       transform: translate(-50%, -50%);
@@ -345,12 +118,8 @@
     }
     @keyframes burstOut {
       0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
-      70% { opacity: 1; }
       100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.2) rotate(var(--rot)); }
     }
-
-    footer { text-align: center; color: #a17084; font-size: 11px; margin-top: 50px; padding-bottom: 20px; }
-
     @media (max-width: 400px) {
       .memory-grid { grid-template-columns: 1fr; }
       .polaroid-inner { height: 320px; }
@@ -360,12 +129,6 @@
 </head>
 <body>
   <div class="container">
-    <div class="sticker sticker-bear">🧸</div>
-    <div class="sticker sticker-heart-1">🤍</div>
-    <div class="sticker sticker-star">🌸</div>
-    <div class="sticker sticker-bear-2">🐻</div>
-    <div class="sticker sticker-heart-2">🎀</div>
-
     <header class="hero-header">
       <div class="eyebrow">OUR SPECIAL DAY</div>
       <h1>Happy 3 Months<br>Anniversary ♡</h1>
@@ -378,7 +141,7 @@
     </div>
 
     <div class="celebrate-wrap">
-      <button class="celebrate-btn" id="celebrateBtn" type="button">กดฉลองครบรอบ 3 เดือน 🎉♡</button>
+      <button class="celebrate-btn" id="celebrateBtn" type="button" onclick="window.__celebrate && window.__celebrate(this)">กดฉลองครบรอบ 3 เดือน 🎉♡</button>
     </div>
 
     <main>
@@ -387,16 +150,13 @@
           <div class="section-label">A Song For Us ♡</div>
           <h2>เพลงที่แทนความรู้สึกของเรา</h2>
         </div>
-
-        <audio id="musicPlayer" src="Y2Mate.is - PUN - DAY ONE.mp3"></audio>
-
+        <audio id="musicPlayer" src="Y2Mate.is - PUN - DAY ONE.mp3" preload="none"></audio>
         <div class="custom-audio-wrap">
-          <button class="play-btn" id="playBtn" type="button">
+          <button class="play-btn" id="playBtn" type="button" onclick="window.__toggleMusic && window.__toggleMusic()">
             <span id="playIcon">▶</span>
             <span id="playText">กดเปิดเพลง</span>
           </button>
         </div>
-        <p>กดฟังตรงนี้ได้เลยนะค้าบ ♡</p>
       </section>
 
       <section>
@@ -404,7 +164,6 @@
           <div class="section-label">ความทรงจำเล็ก ๆ ที่มีความหมาย</div>
           <h2>Our Memories</h2>
         </div>
-
         <div class="memory-grid">
           <div>
             <div class="polaroid" onclick="this.classList.toggle('flipped')">
@@ -415,7 +174,6 @@
             </div>
             <div class="memory-caption">แตะเพื่อพลิกดูข้อความ ♡</div>
           </div>
-
           <div>
             <div class="polaroid" onclick="this.classList.toggle('flipped')">
               <div class="polaroid-inner">
@@ -425,7 +183,6 @@
             </div>
             <div class="memory-caption">แตะเพื่อพลิกดูข้อความ ♡</div>
           </div>
-
           <div>
             <div class="polaroid" onclick="this.classList.toggle('flipped')">
               <div class="polaroid-inner">
@@ -435,7 +192,6 @@
             </div>
             <div class="memory-caption">แตะเพื่อพลิกดูข้อความ ♡</div>
           </div>
-
           <div>
             <div class="polaroid" onclick="this.classList.toggle('flipped')">
               <div class="polaroid-inner">
@@ -453,124 +209,84 @@
           <h3>A Letter For You ♡</h3>
           <span>ข้อความเล็ก ๆ จากใจ</span>
         </div>
-
-        <button class="envelope-btn" id="envelopeBtn" type="button">
+        <button class="envelope-btn" id="envelopeBtn" type="button" onclick="document.getElementById('letterCard').classList.toggle('is-open')">
           ✉️ แตะเพื่อแกะซองจดหมาย ♡
         </button>
+        <div class="letter-body" id="letterBody">ถึงยูคนพิเศษของเรา ♡
 
-        <div class="letter-body" id="letterBody">
-ถึงยูคนพิเศษของเรา ♡
-
-สุขสันต์วันครบรอบ 3 เดือนนะคับที่รัก ตลอดเวลาที่ผ่านมาตั้งแต่รู้จักกันเรามีความสุขมากๆแบบที่ไม่เคยมาก่อน เรารู้จักกันมากึ่งปีได้แล้วระหว่างทางก็ไม่พอใจกันบ้าง ทะเลาะกันบ้างและก็ไม่เข้าใจกันบ้างแต่ก็ขอบคุณนะที่ยังอยู่ข้างๆกัน ไม่ทิ่งกันไปไหนถึงแม้จะมีช่วงเวลาที่เราห่างกันบ้าง แต่ก็ปฏิเสธไม่ได้ว่าช่วงเวลาเหล่านั้นทำให้เราเข้าใจกันมากขึ้นแบบมากๆ มันทำให้เราอยากจะทำความเข้าใจกันมากขึ้น ขอบคุณมากๆจริงๆคับ ระหว่างทางที่ผ่านมาอาจจะมีทำไม่ดีต่อบ้าง ทำอะไรที่มันไม่เกียรติบ้างขอโทษจริงๆ แล้วก็ขอบคุณที่พร้อมจะฟังแล้วพร้อมจะแก้ไขไปด้วยกัน เราดีใจมากๆที่ได้มารู้จักมึงได้เป็นแฟนเรา คิดว่าเราโชคดีมากๆ ขอบคุณทุกช่วงเวลาดีๆที่มีให้กันคอยซัพพอร์ตกัน คอยดูแลเราในวันที่เราป่วย คอยเป็นห่วงเราตลอดขอบคุณมากๆนะคับสุดท้ายอยากจะบอกว่าเรารักมึงมากๆจริงๆ เราอยากจะอยู่กับมึงไปนานที่สุด เราอยากให้อยู่ในวันที่เราสำเร็จ แล้วเราก็อยากจะมาอยู่ดูมึงในวันที่มึงสำเร็จเหมือนกัน เราอยากจะคอยซัพพอร์ตยู อยู่คอยช่วยยูในทุกๆเรื่อง ถึงแม้ว่าจะช่วยอะไรค่อยไม่ได้ก็ตาม แต่ทุกอย่างที่เราทำเราหวังดีกับยูจริงๆขอบคุณสำหรับทุกอย่างนะคะ เค้ารักเธอนะคับ ♡
-        </div>
+สุขสันต์วันครบรอบ 3 เดือนนะคับที่รัก ตลอดเวลาที่ผ่านมาตั้งแต่รู้จักกันเรามีความสุขมากๆแบบที่ไม่เคยมาก่อน เรารู้จักกันมากึ่งปีได้แล้วระหว่างทางก็ไม่พอใจกันบ้าง ทะเลาะกันบ้างและก็ไม่เข้าใจกันบ้างแต่ก็ขอบคุณนะที่ยังอยู่ข้างๆกัน ไม่ทิ่งกันไปไหนถึงแม้จะมีช่วงเวลาที่เราห่างกันบ้าง แต่ก็ปฏิเสธไม่ได้ว่าช่วงเวลาเหล่านั้นทำให้เราเข้าใจกันมากขึ้นแบบมากๆ มันทำให้เราอยากจะทำความเข้าใจกันมากขึ้น ขอบคุณมากๆจริงๆคับ ระหว่างทางที่ผ่านมาอาจจะมีทำไม่ดีต่อบ้าง ทำอะไรที่มันไม่เกียรติบ้างขอโทษจริงๆ แล้วก็ขอบคุณที่พร้อมจะฟังแล้วพร้อมจะแก้ไขไปด้วยกัน เราดีใจมากๆที่ได้มารู้จักมึงได้เป็นแฟนเรา คิดว่าเราโชคดีมากๆ ขอบคุณทุกช่วงเวลาดีๆที่มีให้กันคอยซัพพอร์ตกัน คอยดูแลเราในวันที่เราป่วย คอยเป็นห่วงเราตลอดขอบคุณมากๆนะคับสุดท้ายอยากจะบอกว่าเรารักมึงมากๆจริงๆ เราอยากจะอยู่กับมึงไปนานที่สุด เราอยากให้อยู่ในวันที่เราสำเร็จ แล้วเราก็อยากจะมาอยู่ดูมึงในวันที่มึงสำเร็จเหมือนกัน เราอยากจะคอยซัพพอร์ตยู อยู่คอยช่วยยูในทุกๆเรื่อง ถึงแม้ว่าจะช่วยอะไรค่อยไม่ได้ก็ตาม แต่ทุกอย่างที่เราทำเราหวังดีกับยูจริงๆขอบคุณสำหรับทุกอย่างนะคะ เค้ารักเธอนะคับ ♡</div>
       </section>
 
-      <!-- Safe Space Theme My Melody -->
       <section class="letter-card safe-space-melody" id="melodyCard">
-        <div class="letter-header melody-header">
-          <span class="melody-icon">🐰🎀</span>
+        <div class="letter-header">
+          <span style="font-size:32px;display:block;margin-bottom:6px;">🐰🎀</span>
           <h3>My Melody's Safe Space ♡</h3>
           <span>มุมปลอดภัยของเธอในวันที่เราไม่เข้าใจกัน</span>
         </div>
-
-        <button class="envelope-btn" id="melodyEnvelopeBtn" type="button">
+        <button class="envelope-btn" id="melodyEnvelopeBtn" type="button" onclick="document.getElementById('melodyCard').classList.toggle('is-open')">
           🎀 แตะเพื่อเปิดมุมปลอดภัยของเธอ ♡
         </button>
-
         <div class="melody-body" id="melodyBody">
-          <div class="melody-gallery">
-            <img src="db9006ff39e890f9d6d63db1ee2ca5d2.jpg" alt="My Melody 1" class="melody-char-img" />
-            <img src="53a107743b24465e6f9ae85782f6a461.jpg" alt="My Melody 2" class="melody-char-img" />
-            <img src="3854bedfbc84bc5ef5ea53d1de083f9a.jpg" alt="My Melody 3" class="melody-char-img" />
-            <img src="0518bba5eb25ba2541ecc70b4a8c53b8.jpg" alt="My Melody 4" class="melody-char-img" />
-          </div>
-
-          <button type="button" class="melody-read-btn" id="melodyReadBtn">
+          <img src="db9006ff39e890f9d6d63db1ee2ca5d2.jpg" alt="My Melody" class="melody-char-img" />
+          <button type="button" class="melody-read-btn" id="melodyReadBtn" onclick="var c=document.getElementById('melodyInnerCard');var open=c.classList.toggle('is-revealed');this.textContent=open?'🙈 ซ่อนข้อความ ♡':'💌 แตะเพื่ออ่านข้อความ ♡';">
             💌 แตะเพื่ออ่านข้อความ ♡
           </button>
-
           <div class="melody-inner-card" id="melodyInnerCard">ถ้ายูเปิดมาอ่านข้อความนี้แปลว่าเรากำลังไม่เข้าใจกันอยู่ หรืออยู่ในสถานการณ์ที่เรายังคุยกันยังโอ๋กันไม่ได้ เราอยากจะบอกยูว่าเราไม่รู้หรอกว่าตอนนั้นเราทะเลาะกันเรื่องอะไรเเต่อยากให้ยูรู้เอาไว้ว่าเรารักยูมากจริงๆ ทุกสิ่งทุกอย่างที่เราทำไปก็ทำไปเพื่อตัวยูเอง เพราะงั้นโกรธเราได้เลยเเต่อย่าโกรธเรานานเกินไปนะคะ โอ๋เอ๋ๆน้าคนเก่ง เราอยากให้ยูคิดถึงช่วงเวลาที่เราผ่านมันมาด้วยกัน ช่วงที่มันยากเเต่พวกเราก็จับมือช่วยกันผ่านมันมาได้ ตอนนี้ยูอาจจะกำลังกังวลว่าเราจะรักยูน้อยลงรึป่าว เเต่เราจะบอกยูว่าตลอดเวลาที่ผ่านมาเราไม่เคยรักยูน้อยลงเลยเเม้เเต่นิดเดียว มีเเต่ผูกพันมากขึ้น รักมากขึ้น รักจนกลัวว่าวันนึงเราจะเสียยูไปเเล้วเราอยู่ต่อไม่ได้ ไม่คิดมากนะคนดีของเรา เราจะรักยูไปตลอด จนกว่ายูจะหมดรักเราเลย ถ้าอ่านมาถึงตรงนี้เเล้วเราอยากจะบอกยูว่า เราไม่รู้นะว่าตอนนี้เรากำลังทะเลาะอะไรกันอยู่เเต่ขอให้ตอนนั้นเรายังจับมือกันไว้เเน่นๆเหมือนเดิม ♡</div>
         </div>
       </section>
     </main>
-
-    <footer>
-      Here's to more memories together ♡
-    </footer>
   </div>
 
   <script>
     (function() {
-      // ตัวนับเวลา
-      const startDate = new Date('2026-10-01T00:00:00+07:00');
-
+      var startDate = new Date('2026-10-01T00:00:00+07:00');
       function updateCounter() {
-        try {
-          const now = new Date();
-          const diff = Math.max(0, now - startDate);
-
-          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-          const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-          const minutes = Math.floor((diff / (1000 * 60)) % 60);
-          const seconds = Math.floor((diff / 1000) % 60);
-
-          const counterEl = document.getElementById('counter');
-          if (counterEl) {
-            counterEl.textContent = `${days} วัน ${hours} ชั่วโมง ${minutes} นาที ${seconds} วินาที`;
-          }
-        } catch (e) {
-          console.error("Counter error:", e);
-        }
+        var now = new Date();
+        var diff = Math.max(0, now - startDate);
+        var days = Math.floor(diff / 86400000);
+        var hours = Math.floor((diff / 3600000) % 24);
+        var minutes = Math.floor((diff / 60000) % 60);
+        var seconds = Math.floor((diff / 1000) % 60);
+        var el = document.getElementById('counter');
+        if (el) el.textContent = days + ' วัน ' + hours + ' ชั่วโมง ' + minutes + ' นาที ' + seconds + ' วินาที';
       }
-
-      setInterval(updateCounter, 1000);
       updateCounter();
+      setInterval(updateCounter, 1000);
 
-      // ตัวควบคุมเพลง
-      const musicPlayer = document.getElementById('musicPlayer');
-      const playBtn = document.getElementById('playBtn');
-      const playIcon = document.getElementById('playIcon');
-      const playText = document.getElementById('playText');
+      var emojis = ['❤️','💖','💗','💓','💕','🤍','✨','🌸'];
+      window.__celebrate = function(btn) {
+        var rect = btn.getBoundingClientRect();
+        var x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+        for (var i = 0; i < 24; i++) {
+          var el = document.createElement('div');
+          el.className = 'burst-heart';
+          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          var angle = (Math.PI * 2 * i) / 24;
+          var dist = 70 + Math.random() * 120;
+          el.style.left = x + 'px';
+          el.style.top = y + 'px';
+          el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+          el.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+          el.style.setProperty('--rot', (Math.random() * 180 - 90) + 'deg');
+          document.body.appendChild(el);
+          setTimeout((function(node){ return function(){ node.remove(); }; })(el), 1100);
+        }
+      };
 
-      if (playBtn && musicPlayer) {
-        musicPlayer.addEventListener('ended', () => {
-          playIcon.textContent = '▶';
-          playText.textContent = 'กดเปิดเพลง';
-        });
-
-        playBtn.addEventListener('click', () => {
-          if (musicPlayer.paused) {
-            musicPlayer.play().then(() => {
-              playIcon.textContent = '⏸';
-              playText.textContent = 'กำลังเล่นเพลง...';
-            }).catch(err => {
-              console.warn("Play prevented:", err);
-            });
-          } else {
-            musicPlayer.pause();
-            playIcon.textContent = '▶';
-            playText.textContent = 'กดเล่นเพลงต่อ';
-          }
-        });
-      }
-
-      // ปุ่มเปิดจดหมาย (ไม่บล็อกอีเวนต์)
-      const envelopeBtn = document.getElementById('envelopeBtn');
-      const letterCard = document.getElementById('letterCard');
-      if (envelopeBtn && letterCard) {
-        envelopeBtn.addEventListener('click', () => {
-          letterCard.classList.toggle('is-open');
-        });
-      }
-
-      // ปุ่มเปิดกล่อง My Melody (ไม่บล็อกอีเวนต์)
-      const melodyEnvelopeBtn = document.getElementById('melodyEnvelopeBtn');
-      const melodyCard = document.getElementById('melodyCard');
-      if (melodyEnvelopeBtn && melodyCard) {
-        melodyEnvelopeBtn.addEventListener('click', () => {
-          melodyCard.classList.toggle('is-open');
-        });
-      }
-
-      // ปุ่มซ่อน/เปิดข้อความข้างใน (ไม่บล็อกอีเวนต์)
-      const melodyReadBt
+      window.__toggleMusic = function() {
+        var audio = document.getElementById('musicPlayer');
+        var icon = document.getElementById('playIcon');
+        var text = document.getElementById('playText');
+        if (!audio) return;
+        if (audio.paused) {
+          audio.play().then(function(){ icon.textContent = '⏸'; text.textContent = 'กำลังเล่นเพลง...'; }).catch(function(){});
+        } else {
+          audio.pause();
+          icon.textContent = '▶';
+          text.textContent = 'กดเล่นเพลงต่อ';
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
