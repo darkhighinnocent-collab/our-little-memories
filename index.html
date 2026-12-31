@@ -218,7 +218,7 @@
     }
     .letter-header { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed rgba(223, 155, 183, 0.3); }
     .letter-header h3 { color: #5c3747; margin: 0 0 4px 0; font-size: 20px; }
-    
+
     .envelope-btn {
       background: linear-gradient(135deg, #f7d1e3 0%, #eb9fc0 100%);
       border: 1px solid #ffffff;
@@ -269,19 +269,27 @@
       background-size: cover;
       background-position: center;
       border-radius: 20px;
-      padding: 20px;
+      padding: 0 20px;
       border: 1px solid rgba(223, 155, 183, 0.5);
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin-top: 0;
+      transition: max-height 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease, padding 0.4s ease, margin-top 0.4s ease;
     }
 
-    .melody-inner-card {
-      background: rgba(255, 255, 255, 0.88);
-      border-radius: 16px;
+    .letter-card.is-open .melody-body {
+      max-height: 4500px;
+      opacity: 1;
       padding: 20px;
-      border: 1px solid rgba(223, 155, 183, 0.4);
-      font-size: 14px;
-      color: #5c3747;
-      line-height: 1.85;
-      text-align: left;
+      margin-top: 18px;
+    }
+
+    .melody-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
     .melody-char-img {
@@ -290,6 +298,47 @@
       margin: 0 auto;
       border-radius: 16px;
       box-shadow: 0 4px 12px rgba(92, 55, 71, 0.15);
+    }
+
+    .melody-read-btn {
+      background: #ffffff;
+      border: 1.5px solid #df9bb7;
+      color: #5c3747;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(184, 98, 135, 0.15);
+      transition: transform 0.15s ease;
+    }
+    .melody-read-btn:active { transform: scale(0.95); }
+
+    .melody-inner-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      padding: 0 18px;
+      border: 1px solid rgba(223, 155, 183, 0.4);
+      font-size: 14px;
+      color: #5c3747;
+      line-height: 1.85;
+      text-align: left;
+      white-space: pre-wrap;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, padding 0.35s ease;
+    }
+
+    .melody-inner-card.is-revealed {
+      max-height: 2000px;
+      opacity: 1;
+      padding: 18px;
     }
 
     /* Touch Heart */
@@ -418,7 +467,7 @@
           <h3>A Letter For You ♡</h3>
           <span>ข้อความเล็ก ๆ จากใจ</span>
         </div>
-        
+
         <div class="envelope-btn" id="envelopeBtn">
           ✉️ แตะเพื่อแกะซองจดหมาย ♡
         </div>
@@ -437,19 +486,24 @@
           <h3>My Melody's Safe Space ♡</h3>
           <span>มุมปลอดภัยของเธอในวันที่เราไม่เข้าใจกัน</span>
         </div>
-        
+
         <div class="envelope-btn" id="melodyEnvelopeBtn">
           🎀 แตะเพื่อเปิดมุมปลอดภัยของเธอ ♡
         </div>
 
         <div class="melody-body" id="melodyBody">
-          <div class="melody-inner-card">
-            <img src="db9006ff39e890f9d6d63db1ee2ca5d2.jpg" alt="My Melody 1" class="melody-char-img" /><br>
-            <img src="53a107743b24465e6f9ae85782f6a461.jpg" alt="My Melody 2" class="melody-char-img" style="margin-top: 12px; margin-bottom: 12px;" /><br>
-            <img src="3854bedfbc84bc5ef5ea53d1de083f9a.jpg" alt="My Melody 3" class="melody-char-img" style="margin-bottom: 12px;" /><br>
-            <img src="0518bba5eb25ba2541ecc70b4a8c53b8.jpg" alt="My Melody 4" class="melody-char-img" /><br>
-ถ้ายูเปิดมาอ่านข้อความนี้แปลว่าเรากำลังไม่เข้าใจกันอยู่ หรืออยู่ในสถานการณ์ที่เรายังคุยกันยังโอ๋กันไม่ได้ เราอยากจะบอกยูว่าเราไม่รู้หรอกว่าตอนนั้นเราทะเลาะกันเรื่องอะไรเเต่อยากให้ยูรู้เอาไว้ว่าเรารักยูมากจริงๆ ทุกสิ่งทุกอย่างที่เราทำไปก็ทำไปเพื่อตัวยูเอง เพราะงั้นโกรธเราได้เลยเเต่อย่าโกรธเรานานเกินไปนะคะ โอ๋เอ๋ๆน้าคนเก่ง เราอยากให้ยูคิดถึงช่วงเวลาที่เราผ่านมันมาด้วยกัน ช่วงที่มันยากเเต่พวกเราก็จับมือช่วยกันผ่านมันมาได้ ตอนนี้ยูอาจจะกำลังกังวลว่าเราจะรักยูน้อยลงรึป่าว เเต่เราจะบอกยูว่าตลอดเวลาที่ผ่านมาเราไม่เคยรักยูน้อยลงเลยเเม้เเต่นิดเดียว มีเเต่ผูกพันมากขึ้น รักมากขึ้น รักจนกลัวว่าวันนึงเราจะเสียยูไปเเล้วเราอยู่ต่อไม่ได้ ไม่คิดมากนะคนดีของเรา เราจะรักยูไปตลอด จนกว่ายูจะหมดรักเราเลย ถ้าอ่านมาถึงตรงนี้เเล้วเราอยากจะบอกยูว่า เราไม่รู้นะว่าตอนนี้เรากำลังทะเลาะอะไรกันอยู่เเต่ขอให้ตอนนั้นเรายังจับมือกันไว้เเน่นๆเหมือนเดิม ♡
+          <div class="melody-gallery">
+            <img src="db9006ff39e890f9d6d63db1ee2ca5d2.jpg" alt="My Melody 1" class="melody-char-img" />
+            <img src="53a107743b24465e6f9ae85782f6a461.jpg" alt="My Melody 2" class="melody-char-img" />
+            <img src="3854bedfbc84bc5ef5ea53d1de083f9a.jpg" alt="My Melody 3" class="melody-char-img" />
+            <img src="0518bba5eb25ba2541ecc70b4a8c53b8.jpg" alt="My Melody 4" class="melody-char-img" />
           </div>
+
+          <button type="button" class="melody-read-btn" id="melodyReadBtn">
+            💌 แตะเพื่ออ่านข้อความ ♡
+          </button>
+
+          <div class="melody-inner-card" id="melodyInnerCard">ถ้ายูเปิดมาอ่านข้อความนี้แปลว่าเรากำลังไม่เข้าใจกันอยู่ หรืออยู่ในสถานการณ์ที่เรายังคุยกันยังโอ๋กันไม่ได้ เราอยากจะบอกยูว่าเราไม่รู้หรอกว่าตอนนั้นเราทะเลาะกันเรื่องอะไรเเต่อยากให้ยูรู้เอาไว้ว่าเรารักยูมากจริงๆ ทุกสิ่งทุกอย่างที่เราทำไปก็ทำไปเพื่อตัวยูเอง เพราะงั้นโกรธเราได้เลยเเต่อย่าโกรธเรานานเกินไปนะคะ โอ๋เอ๋ๆน้าคนเก่ง เราอยากให้ยูคิดถึงช่วงเวลาที่เราผ่านมันมาด้วยกัน ช่วงที่มันยากเเต่พวกเราก็จับมือช่วยกันผ่านมันมาได้ ตอนนี้ยูอาจจะกำลังกังวลว่าเราจะรักยูน้อยลงรึป่าว เเต่เราจะบอกยูว่าตลอดเวลาที่ผ่านมาเราไม่เคยรักยูน้อยลงเลยเเม้เเต่นิดเดียว มีเเต่ผูกพันมากขึ้น รักมากขึ้น รักจนกลัวว่าวันนึงเราจะเสียยูไปเเล้วเราอยู่ต่อไม่ได้ ไม่คิดมากนะคนดีของเรา เราจะรักยูไปตลอด จนกว่ายูจะหมดรักเราเลย ถ้าอ่านมาถึงตรงนี้เเล้วเราอยากจะบอกยูว่า เราไม่รู้นะว่าตอนนี้เรากำลังทะเลาะอะไรกันอยู่เเต่ขอให้ตอนนั้นเรายังจับมือกันไว้เเน่นๆเหมือนเดิม ♡</div>
         </div>
       </section>
     </main>
@@ -511,43 +565,8 @@
       melodyCard.classList.toggle('is-open');
     });
 
-    const emojis = ['❤️', '💖', '💗', '💓', '💕', '🤍', '✨', '🌸'];
-    function spawnFirework(x, y, count = 26) {
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement('div');
-        el.className = 'burst-heart';
-        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-        const distance = 70 + Math.random() * 140;
-        const tx = Math.cos(angle) * distance;
-        const ty = Math.sin(angle) * distance;
-        const rot = (Math.random() - 0.5) * 180;
-
-        el.style.left = `${x}px`;
-        el.style.top = `${y}px`;
-        el.style.fontSize = `${18 + Math.random() * 14}px`;
-        el.style.setProperty('--tx', `${tx}px`);
-        el.style.setProperty('--ty', `${ty}px`);
-        el.style.setProperty('--rot', `${rot}deg`);
-
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1100);
-      }
-    }
-
-    const celebrateBtn = document.getElementById('celebrateBtn');
-    celebrateBtn.addEventListener('click', () => {
-      const rect = celebrateBtn.getBoundingClientRect();
-      spawnFirework(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
-      setTimeout(() => {
-        spawnFirework(window.innerWidth * 0.25, window.innerHeight * 0.35, 18);
-      }, 180);
-      setTimeout(() => {
-        spawnFirework(window.innerWidth * 0.75, window.innerHeight * 0.3, 18);
-      }, 360);
-    });
-
-    window.addEventListener('touchstart', (e) => {
-      if (e.target.closest('#celebrateBtn') || e.target.closest('.polaroid') || e.target.closest('#playBtn')) return;
-      const t = e.touches
+    // ปุ่มซ่อน/เปิดข้อความข้างในกล่อง My Melody
+    const melodyReadBtn = document.getElementById('melodyReadBtn');
+    const melodyInnerCard = document.getElementById('melodyInnerCard');
+    melodyReadBtn.addEventListener('click', () => {
+      const opened = melodyInnerCard.classList
