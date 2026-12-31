@@ -214,6 +214,7 @@
       border: 1px solid rgba(223, 155, 183, 0.4);
       text-align: center;
       backdrop-filter: blur(10px);
+      margin-bottom: 24px;
     }
     .letter-header { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed rgba(223, 155, 183, 0.3); }
     .letter-header h3 { color: #5c3747; margin: 0 0 4px 0; font-size: 20px; }
@@ -413,14 +414,18 @@
       </section>
 
       <!-- Safe Space Theme My Melody -->
-      <section class="letter-card safe-space-melody">
+      <section class="letter-card safe-space-melody" id="melodyCard">
         <div class="letter-header melody-header">
           <span class="melody-icon">🐰🎀</span>
           <h3>My Melody's Safe Space ♡</h3>
           <span>มุมปลอดภัยของเธอในวันที่เราไม่เข้าใจกัน</span>
         </div>
+        
+        <div class="envelope-btn" id="melodyEnvelopeBtn">
+          🎀 แตะเพื่อเปิดมุมปลอดภัยของเธอ ♡
+        </div>
 
-        <div class="melody-body">
+        <div class="melody-body" id="melodyBody">
 ถ้ายูเปิดมาอ่านข้อความนี้แปลว่าเรากำลังไม่เข้าใจกันอยู่ หรืออยู่ในสถานการณ์ที่เรายังคุยกันยังโอ๋กันไม่ได้ เราอยากจะบอกยูว่าเราไม่รู้หรอกว่าตอนนั้นเราทะเลาะกันเรื่องอะไรเเต่อยากให้ยูรู้เอาไว้ว่าเรารักยูมากจริงๆ ทุกสิ่งทุกอย่างที่เราทำไปก็ทำไปเพื่อตัวยูเอง เพราะงั้นโกรธเราได้เลยเเต่อย่าโกรธเรานานเกินไปนะคะ โอ๋เอ๋ๆน้าคนเก่ง เราอยากให้ยูคิดถึงช่วงเวลาที่เราผ่านมันมาด้วยกัน ช่วงที่มันยากเเต่พวกเราก็จับมือช่วยกันผ่านมันมาได้ ตอนนี้ยูอาจจะกำลังกังวลว่าเราจะรักยูน้อยลงรึป่าว เเต่เราจะบอกยูว่าตลอดเวลาที่ผ่านมาเราไม่เคยรักยูน้อยลงเลยเเม้เเต่นิดเดียว มีเเต่ผูกพันมากขึ้น รักมากขึ้น รักจนกลัวว่าวันนึงเราจะเสียยูไปเเล้วเราอยู่ต่อไม่ได้ ไม่คิดมากนะคนดีของเรา เราจะรักยูไปตลอด จนกว่ายูจะหมดรักเราเลย ถ้าอ่านมาถึงตรงนี้เเล้วเราอยากจะบอกยูว่า เราไม่รู้นะว่าตอนนี้เรากำลังทะเลาะอะไรกันอยู่เเต่ขอให้ตอนนั้นเรายังจับมือกันไว้เเน่นๆเหมือนเดิม ♡
         </div>
       </section>
@@ -474,6 +479,13 @@
     const letterCard = document.getElementById('letterCard');
     envelopeBtn.addEventListener('click', () => {
       letterCard.classList.toggle('is-open');
+    });
+
+    // ปุ่มเปิด-ปิดกล่อง My Melody
+    const melodyEnvelopeBtn = document.getElementById('melodyEnvelopeBtn');
+    const melodyCard = document.getElementById('melodyCard');
+    melodyEnvelopeBtn.addEventListener('click', () => {
+      melodyCard.classList.toggle('is-open');
     });
 
     const emojis = ['❤️', '💖', '💗', '💓', '💕', '🤍', '✨', '🌸'];
