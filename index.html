@@ -538,9 +538,7 @@
           playText.textContent = 'กดเปิดเพลง';
         });
 
-        playBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          e.preventDefault();
+        playBtn.addEventListener('click', () => {
           if (musicPlayer.paused) {
             musicPlayer.play().then(() => {
               playIcon.textContent = '⏸';
@@ -553,23 +551,26 @@
             playIcon.textContent = '▶';
             playText.textContent = 'กดเล่นเพลงต่อ';
           }
-        }, { passive: false });
+        });
       }
 
-      // ปุ่มเปิดจดหมาย
+      // ปุ่มเปิดจดหมาย (ไม่บล็อกอีเวนต์)
       const envelopeBtn = document.getElementById('envelopeBtn');
       const letterCard = document.getElementById('letterCard');
       if (envelopeBtn && letterCard) {
-        envelopeBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          e.preventDefault();
+        envelopeBtn.addEventListener('click', () => {
           letterCard.classList.toggle('is-open');
-        }, { passive: false });
+        });
       }
 
-      // ปุ่มเปิดกล่อง My Melody
+      // ปุ่มเปิดกล่อง My Melody (ไม่บล็อกอีเวนต์)
       const melodyEnvelopeBtn = document.getElementById('melodyEnvelopeBtn');
       const melodyCard = document.getElementById('melodyCard');
       if (melodyEnvelopeBtn && melodyCard) {
-        melodyEnvelopeBtn.addEventListener('click', (e) => {
-          e.stopProp
+        melodyEnvelopeBtn.addEventListener('click', () => {
+          melodyCard.classList.toggle('is-open');
+        });
+      }
+
+      // ปุ่มซ่อน/เปิดข้อความข้างใน (ไม่บล็อกอีเวนต์)
+      const melodyReadBt
