@@ -129,13 +129,51 @@
     .memory-item img { width: 100%; height: 190px; object-fit: cover; border-radius: 12px; margin-bottom: 8px; }
     .memory-item span { font-size: 13px; color: #8c6479; display: block; padding-bottom: 4px; }
 
+    /* Envelope Letter Card */
     .letter-card {
       background: #ffffff; border-radius: 24px; padding: 28px 24px;
       box-shadow: 0 10px 30px rgba(189, 120, 151, 0.12); border: 1px solid #fce8f0;
+      text-align: center;
     }
-    .letter-header { text-align: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px dashed #fbdbe9; }
+    .letter-header { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed #fbdbe9; }
     .letter-header h3 { color: #bd7897; margin: 0 0 4px 0; font-size: 20px; }
-    .letter-body { white-space: pre-wrap; line-height: 1.8; font-size: 14px; color: #6e4c5e; text-align: left; }
+    
+    .envelope-btn {
+      background: #fff0f5;
+      border: 1px dashed #bd7897;
+      color: #bd7897;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .envelope-btn:active {
+      transform: scale(0.95);
+    }
+
+    .letter-body {
+      white-space: pre-wrap; line-height: 1.8; font-size: 14px; color: #6e4c5e; text-align: left;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+      margin-top: 0;
+    }
+
+    .letter-card.is-open .envelope-btn {
+      display: none;
+    }
+    .letter-card.is-open .letter-body {
+      max-height: 2000px;
+      opacity: 1;
+      margin-top: 18px;
+    }
 
     /* Touch Heart */
     .touch-heart {
@@ -253,12 +291,17 @@
         </div>
       </section>
 
-      <section class="letter-card">
+      <section class="letter-card" id="letterCard">
         <div class="letter-header">
           <h3>A Letter For You ♡</h3>
           <span>ข้อความเล็ก ๆ จากใจ</span>
         </div>
-        <div class="letter-body">
+        
+        <div class="envelope-btn" id="envelopeBtn">
+          ✉️ แตะเพื่อแกะซองจดหมาย ♡
+        </div>
+
+        <div class="letter-body" id="letterBody">
 ถึงยูคนพิเศษของเรา ♡
 
 สุขสันต์วันครบรอบ 3 เดือนนะคับที่รัก ตลอดเวลาที่ผ่านมาตั้งแต่รู้จักกันเรามีความสุขมากๆแบบที่ไม่เคยมาก่อน เรารู้จักกันมากึ่งปีได้แล้วระหว่างทางก็ไม่พอใจกันบ้าง ทะเลาะกันบ้างและก็ไม่เข้าใจกันบ้างแต่ก็ขอบคุณนะที่ยังอยู่ข้างๆกัน ไม่ทิ่งกันไปไหนถึงแม้จะมีช่วงเวลาที่เราห่างกันบ้าง แต่ก็ปฏิเสธไม่ได้ว่าช่วงเวลาเหล่านั้นทำให้เราเข้าใจกันมากขึ้นแบบมากๆ มันทำให้เราอยากจะทำความเข้าใจกันมากขึ้น ขอบคุณมากๆจริงๆคับ ระหว่างทางที่ผ่านมาอาจจะมีทำไม่ดีต่อบ้าง ทำอะไรที่มันไม่เกียรติบ้างขอโทษจริงๆ แล้วก็ขอบคุณที่พร้อมจะฟังแล้วพร้อมจะแก้ไขไปด้วยกัน เราดีใจมากๆที่ได้มารู้จักมึงได้เป็นแฟนเรา คิดว่าเราโชคดีมากๆ ขอบคุณทุกช่วงเวลาดีๆที่มีให้กันคอยซัพพอร์ตกัน คอยดูแลเราในวันที่เราป่วย คอยเป็นห่วงเราตลอดขอบคุณมากๆนะคับสุดท้ายอยากจะบอกว่าเรารักมึงมากๆจริงๆ เราอยากจะอยู่กับมึงไปนานที่สุด เราอยากให้อยู่ในวันที่เราสำเร็จ แล้วเราก็อยากจะมาอยู่ดูมึงในวันที่มึงสำเร็จเหมือนกัน เราอยากจะคอยซัพพอร์ตยู อยู่คอยช่วยยูในทุกๆเรื่อง ถึงแม้ว่าจะช่วยอะไรค่อยไม่ได้ก็ตาม แต่ทุกอย่างที่เราทำเราหวังดีกับยูจริงๆขอบคุณสำหรับทุกอย่างนะคะ เค้ารักเธอนะคับ ♡
@@ -291,6 +334,13 @@
 
     setInterval(updateCounter, 1000);
     updateCounter();
+
+    // ตัวเปิดอ่านจดหมาย
+    const envelopeBtn = document.getElementById('envelopeBtn');
+    const letterCard = document.getElementById('letterCard');
+    envelopeBtn.addEventListener('click', () => {
+      letterCard.classList.toggle('is-open');
+    });
 
     // เอฟเฟกต์พลุหัวใจ
     const emojis = ['❤️', '💖', '💗', '💓', '💕', '🤍', '✨', '🌸'];
