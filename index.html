@@ -514,59 +514,61 @@
   </div>
 
   <script>
-    const startDate = new Date('2026-10-01T00:00:00+07:00');
+    document.addEventListener("DOMContentLoaded", function() {
+      const startDate = new Date('2026-10-01T00:00:00+07:00');
 
-    function updateCounter() {
-      const now = new Date();
-      const diff = Math.max(0, now - startDate);
+      function updateCounter() {
+        try {
+          const now = new Date();
+          const diff = Math.max(0, now - startDate);
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          const minutes = Math.floor((diff / (1000 * 60)) % 60);
+          const seconds = Math.floor((diff / 1000) % 60);
 
-      const counterEl = document.getElementById('counter');
-      if (counterEl) {
-        counterEl.textContent = `${days} วัน ${hours} ชั่วโมง ${minutes} นาที ${seconds} วินาที`;
+          const counterEl = document.getElementById('counter');
+          if (counterEl) {
+            counterEl.textContent = `${days} วัน ${hours} ชั่วโมง ${minutes} นาที ${seconds} วินาที`;
+          }
+        } catch (e) {
+          console.error("Counter error:", e);
+        }
       }
-    }
 
-    setInterval(updateCounter, 1000);
-    updateCounter();
+      setInterval(updateCounter, 1000);
+      updateCounter();
 
-    // ตัวควบคุมเพลง
-    const musicPlayer = document.getElementById('musicPlayer');
-    const playBtn = document.getElementById('playBtn');
-    const playIcon = document.getElementById('playIcon');
-    const playText = document.getElementById('playText');
+      // ตัวควบคุมเพลง
+      const musicPlayer = document.getElementById('musicPlayer');
+      const playBtn = document.getElementById('playBtn');
+      const playIcon = document.getElementById('playIcon');
+      const playText = document.getElementById('playText');
 
-    playBtn.addEventListener('click', () => {
-      if (musicPlayer.paused) {
-        musicPlayer.play();
-        playIcon.textContent = '⏸';
-        playText.textContent = 'กำลังเล่นเพลง...';
-      } else {
-        musicPlayer.pause();
-        playIcon.textContent = '▶';
-        playText.textContent = 'กดเล่นเพลงต่อ';
+      if (playBtn && musicPlayer) {
+        musicPlayer.addEventListener('ended', () => {
+          playIcon.textContent = '▶';
+          playText.textContent = 'กดเปิดเพลง';
+        });
+
+        playBtn.addEventListener('click', () => {
+          if (musicPlayer.paused) {
+            playBtn.disabled = true;
+            musicPlayer.play().then(() => {
+              playIcon.textContent = '⏸';
+              playText.textContent = 'กำลังเล่นเพลง...';
+              playBtn.disabled = false;
+            }).catch(err => {
+              console.warn("Autoplay/play prevented:", err);
+              playBtn.disabled = false;
+            });
+          } else {
+            musicPlayer.pause();
+            playIcon.textContent = '▶';
+            playText.textContent = 'กดเล่นเพลงต่อ';
+          }
+        });
       }
-    });
 
-    const envelopeBtn = document.getElementById('envelopeBtn');
-    const letterCard = document.getElementById('letterCard');
-    envelopeBtn.addEventListener('click', () => {
-      letterCard.classList.toggle('is-open');
-    });
-
-    // ปุ่มเปิด-ปิดกล่อง My Melody
-    const melodyEnvelopeBtn = document.getElementById('melodyEnvelopeBtn');
-    const melodyCard = document.getElementById('melodyCard');
-    melodyEnvelopeBtn.addEventListener('click', () => {
-      melodyCard.classList.toggle('is-open');
-    });
-
-    // ปุ่มซ่อน/เปิดข้อความข้างในกล่อง My Melody
-    const melodyReadBtn = document.getElementById('melodyReadBtn');
-    const melodyInnerCard = document.getElementById('melodyInnerCard');
-    melodyReadBtn.addEventListener('click', () => {
-      const opened = melodyInnerCard.classList
+      const envelopeBtn = document.getElementById('envelopeBtn');
+      const letterCard = document.getElem
