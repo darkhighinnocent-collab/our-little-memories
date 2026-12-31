@@ -276,15 +276,16 @@
 
     function updateCounter() {
       const now = new Date();
-      const diff = now - startDate;
+      const diff = Math.max(0, now - startDate);
 
-      const totalHours = Math.floor(diff / (1000 * 60 * 60));
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const minutes = Math.floor((diff / (1000 * 60)) % 60);
       const seconds = Math.floor((diff / 1000) % 60);
 
       const counterEl = document.getElementById('counter');
       if (counterEl) {
-        counterEl.textContent = `${totalHours} ชั่วโมง ${minutes} นาที ${seconds} วินาที`;
+        counterEl.textContent = `${days} วัน ${hours} ชั่วโมง ${minutes} นาที ${seconds} วินาที`;
       }
     }
 
@@ -320,9 +321,7 @@
     const celebrateBtn = document.getElementById('celebrateBtn');
     celebrateBtn.addEventListener('click', () => {
       const rect = celebrateBtn.getBoundingClientRect();
-      // ยิงลูกใหญ่ตรงปุ่ม
       spawnFirework(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
-      // ยิงตามมุมอื่น ๆ ให้ดูเหมือนพลุฉลอง
       setTimeout(() => {
         spawnFirework(window.innerWidth * 0.25, window.innerHeight * 0.35, 18);
       }, 180);
