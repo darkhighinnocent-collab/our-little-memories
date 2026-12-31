@@ -224,27 +224,24 @@
       border: 1px solid #ffffff;
       color: #7a4f61;
       border-radius: 999px;
-      padding: 12px 24px;
+      padding: 12px 28px;
       font-size: 15px;
       font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 10px 0;
       cursor: pointer;
+      display: inline-block;
+      margin: 12px auto;
       transition: all 0.2s;
     }
     .envelope-btn:active { transform: scale(0.95); }
 
     .letter-body {
       white-space: pre-wrap; line-height: 1.8; font-size: 14px; color: #7a4f61; text-align: left;
-      max-height: 0; opacity: 0; overflow: hidden;
-      transition: max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+      display: none;
       margin-top: 0;
     }
 
     .letter-card.is-open .envelope-btn { display: none; }
-    .letter-card.is-open .letter-body { max-height: 2000px; opacity: 1; margin-top: 18px; }
+    .letter-card.is-open .letter-body { display: block; margin-top: 18px; }
 
     /* Safe Space Theme My Melody */
     .safe-space-melody {
@@ -269,19 +266,14 @@
       background-size: cover;
       background-position: center;
       border-radius: 20px;
-      padding: 0 20px;
+      padding: 20px;
       border: 1px solid rgba(223, 155, 183, 0.5);
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
+      display: none;
       margin-top: 0;
-      transition: max-height 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease, padding 0.4s ease, margin-top 0.4s ease;
     }
 
     .letter-card.is-open .melody-body {
-      max-height: 4500px;
-      opacity: 1;
-      padding: 20px;
+      display: block;
       margin-top: 18px;
     }
 
@@ -305,15 +297,13 @@
       border: 1.5px solid #df9bb7;
       color: #5c3747;
       border-radius: 999px;
-      padding: 10px 22px;
+      padding: 12px 26px;
       font-size: 14px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 12px;
+      display: inline-block;
+      margin: 12px auto;
       box-shadow: 0 4px 12px rgba(184, 98, 135, 0.15);
       transition: transform 0.15s ease;
     }
@@ -322,23 +312,19 @@
     .melody-inner-card {
       background: rgba(255, 255, 255, 0.9);
       border-radius: 16px;
-      padding: 0 18px;
+      padding: 18px;
       border: 1px solid rgba(223, 155, 183, 0.4);
       font-size: 14px;
       color: #5c3747;
       line-height: 1.85;
       text-align: left;
       white-space: pre-wrap;
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      transition: max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, padding 0.35s ease;
+      display: none;
+      margin-top: 12px;
     }
 
     .melody-inner-card.is-revealed {
-      max-height: 2000px;
-      opacity: 1;
-      padding: 18px;
+      display: block;
     }
 
     /* Touch Heart */
@@ -392,7 +378,7 @@
     </div>
 
     <div class="celebrate-wrap">
-      <button class="celebrate-btn" id="celebrateBtn">กดฉลองครบรอบ 3 เดือน 🎉♡</button>
+      <button class="celebrate-btn" id="celebrateBtn" type="button">กดฉลองครบรอบ 3 เดือน 🎉♡</button>
     </div>
 
     <main>
@@ -405,7 +391,7 @@
         <audio id="musicPlayer" src="Y2Mate.is - PUN - DAY ONE.mp3"></audio>
 
         <div class="custom-audio-wrap">
-          <button class="play-btn" id="playBtn">
+          <button class="play-btn" id="playBtn" type="button">
             <span id="playIcon">▶</span>
             <span id="playText">กดเปิดเพลง</span>
           </button>
@@ -468,9 +454,9 @@
           <span>ข้อความเล็ก ๆ จากใจ</span>
         </div>
 
-        <div class="envelope-btn" id="envelopeBtn">
+        <button class="envelope-btn" id="envelopeBtn" type="button">
           ✉️ แตะเพื่อแกะซองจดหมาย ♡
-        </div>
+        </button>
 
         <div class="letter-body" id="letterBody">
 ถึงยูคนพิเศษของเรา ♡
@@ -487,9 +473,9 @@
           <span>มุมปลอดภัยของเธอในวันที่เราไม่เข้าใจกัน</span>
         </div>
 
-        <div class="envelope-btn" id="melodyEnvelopeBtn">
+        <button class="envelope-btn" id="melodyEnvelopeBtn" type="button">
           🎀 แตะเพื่อเปิดมุมปลอดภัยของเธอ ♡
-        </div>
+        </button>
 
         <div class="melody-body" id="melodyBody">
           <div class="melody-gallery">
@@ -514,7 +500,8 @@
   </div>
 
   <script>
-    document.addEventListener("DOMContentLoaded", function() {
+    (function() {
+      // ตัวนับเวลา
       const startDate = new Date('2026-10-01T00:00:00+07:00');
 
       function updateCounter() {
@@ -551,24 +538,38 @@
           playText.textContent = 'กดเปิดเพลง';
         });
 
-        playBtn.addEventListener('click', () => {
+        playBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
           if (musicPlayer.paused) {
-            playBtn.disabled = true;
             musicPlayer.play().then(() => {
               playIcon.textContent = '⏸';
               playText.textContent = 'กำลังเล่นเพลง...';
-              playBtn.disabled = false;
             }).catch(err => {
-              console.warn("Autoplay/play prevented:", err);
-              playBtn.disabled = false;
+              console.warn("Play prevented:", err);
             });
           } else {
             musicPlayer.pause();
             playIcon.textContent = '▶';
             playText.textContent = 'กดเล่นเพลงต่อ';
           }
-        });
+        }, { passive: false });
       }
 
+      // ปุ่มเปิดจดหมาย
       const envelopeBtn = document.getElementById('envelopeBtn');
-      const letterCard = document.getElem
+      const letterCard = document.getElementById('letterCard');
+      if (envelopeBtn && letterCard) {
+        envelopeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          letterCard.classList.toggle('is-open');
+        }, { passive: false });
+      }
+
+      // ปุ่มเปิดกล่อง My Melody
+      const melodyEnvelopeBtn = document.getElementById('melodyEnvelopeBtn');
+      const melodyCard = document.getElementById('melodyCard');
+      if (melodyEnvelopeBtn && melodyCard) {
+        melodyEnvelopeBtn.addEventListener('click', (e) => {
+          e.stopProp
