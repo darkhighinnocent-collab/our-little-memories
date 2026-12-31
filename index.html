@@ -8,7 +8,9 @@
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      background: linear-gradient(135deg, #fff0f5 0%, #ffe4e9 50%, #ffd1df 100%);
+      background:
+        linear-gradient(rgba(255, 240, 245, 0.45), rgba(255, 228, 233, 0.55)),
+        url('bcf1bbdb2f21752d72592127db605d95.jpg') center center / cover no-repeat fixed;
       color: #7a4f61;
       font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
@@ -18,18 +20,27 @@
       align-items: center;
     }
     .container { width: min(100% - 24px, 480px); margin: 0 auto; padding: 24px 0; position: relative; }
-    .hero-header { text-align: center; margin-bottom: 24px; }
+    .hero-header {
+      text-align: center;
+      margin-bottom: 24px;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 20px;
+      padding: 18px 16px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
     .eyebrow { font-size: 11px; letter-spacing: 4px; color: #d17b9b; font-weight: 600; margin-bottom: 8px; }
     h1 { color: #5c3747; margin: 0; font-size: 28px; line-height: 1.3; }
-    .subtitle { font-size: 13px; color: #a17084; margin-top: 6px; }
+    .subtitle { font-size: 13px; color: #8c5c70; margin-top: 6px; }
 
     .counter-box {
-      background: rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.85);
       border: 1px solid rgba(223,155,183,0.45);
       border-radius: 20px;
       padding: 16px 20px;
       margin-bottom: 16px;
       text-align: center;
+      backdrop-filter: blur(8px);
     }
     .counter-label { font-size: 11px; letter-spacing: 2px; color: #c97f9c; margin-bottom: 6px; }
     #counter { font-size: 17px; font-weight: 600; color: #7a4f61; }
@@ -44,13 +55,35 @@
       background: linear-gradient(135deg, #df9bb7 0%, #b86287 100%);
       color: #fff; border: none; border-radius: 999px;
       padding: 12px 26px; font-size: 15px; font-weight: 600;
+      box-shadow: 0 6px 18px rgba(184, 98, 135, 0.3);
     }
 
-    .music-box { text-align: center; margin-bottom: 40px; }
-    .section-title-wrap { text-align: center; margin: 40px 0 10px; }
+    .music-box {
+      text-align: center;
+      margin-bottom: 32px;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 20px;
+      padding: 20px 16px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(223, 155, 183, 0.4);
+    }
+    .section-title-wrap {
+      text-align: center;
+      margin: 24px 0 12px;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 16px;
+      padding: 10px 14px;
+      backdrop-filter: blur(6px);
+    }
+    .music-box .section-title-wrap {
+      background: transparent;
+      margin: 0 0 10px;
+      padding: 0;
+      backdrop-filter: none;
+    }
     .section-label { font-size: 11px; letter-spacing: 3px; color: #d17b9b; margin-bottom: 4px; }
-    h2 { font-size: 24px; color: #5c3747; margin: 0; font-weight: 700; }
-    .custom-audio-wrap { display: flex; justify-content: center; margin: 16px 0; }
+    h2 { font-size: 22px; color: #5c3747; margin: 0; font-weight: 700; }
+    .custom-audio-wrap { display: flex; justify-content: center; margin: 14px 0 0; }
     .play-btn {
       background: linear-gradient(135deg, #f7d1e3 0%, #eb9fc0 100%);
       border: 1.5px solid #fff; color: #7a4f61;
@@ -71,14 +104,20 @@
       border-radius: 16px; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
       background: #fff; border: 1px solid rgba(223,155,183,0.4);
+      box-shadow: 0 6px 18px rgba(184, 98, 135, 0.18);
     }
     .polaroid-front img { width: 100%; height: 100%; object-fit: cover; }
     .polaroid-back { transform: rotateY(180deg); padding: 16px; text-align: center; }
-    .memory-caption { font-size: 11px; color: #c97f9c; margin-top: 6px; text-align: center; }
+    .memory-caption {
+      font-size: 11px; color: #7a4f61; margin-top: 6px; text-align: center;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 999px; padding: 3px 8px;
+    }
 
     .letter-card {
-      background: rgba(255,255,255,0.88); border-radius: 24px; padding: 28px 24px;
+      background: rgba(255,255,255,0.9); border-radius: 24px; padding: 28px 24px;
       border: 1px solid rgba(223,155,183,0.4); text-align: center; margin-bottom: 24px;
+      backdrop-filter: blur(8px);
     }
     .envelope-btn {
       background: linear-gradient(135deg, #f7d1e3 0%, #eb9fc0 100%);
@@ -92,11 +131,11 @@
 
     .safe-space-melody {
       margin-top: 35px;
-      background: linear-gradient(135deg, #fff2f7 0%, #fae1ec 50%, #f7d1e3 100%);
+      background: rgba(255, 242, 247, 0.9);
       border: 2px solid #df9bb7;
     }
     .melody-body {
-      background: rgba(255,255,255,0.65);
+      background: rgba(255,255,255,0.75);
       border-radius: 20px; padding: 20px; border: 1px solid rgba(223,155,183,0.5);
     }
     .melody-char-img { width: 160px; display: block; margin: 0 auto 14px; border-radius: 16px; }
@@ -105,7 +144,7 @@
       border-radius: 999px; padding: 12px 26px; font-size: 14px; font-weight: 600;
     }
     .melody-inner-card {
-      background: rgba(255,255,255,0.92); border-radius: 16px; padding: 18px;
+      background: rgba(255,255,255,0.95); border-radius: 16px; padding: 18px;
       font-size: 14px; color: #5c3747; line-height: 1.85; text-align: left;
       white-space: pre-wrap; margin-top: 12px;
     }
